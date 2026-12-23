@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.11.0
+version: 1.11.1
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -219,7 +219,7 @@ Saved for this epic:
 - Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
 - Biểu đồ chi tiêu ở Tổng quan là tổng đã chi cộng dồn trong tuần hoặc trong tháng. Nét liền chỉ cộng từ các khoản đã ghi, và luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ. Đường dừng ở hôm nay, app không tính số dự kiến.
 - Biểu đồ có trục số, lưới mờ, nét thẳng mảnh và một chấm ở hôm nay, dùng màu của phần đó. Biểu đồ cân nặng dùng cùng kiểu, nét đứt là mức mong muốn.
-- Nút "Chi tiêu hôm nay" ở Tổng quan ghi tổng đã chi trong ngày, bấm vào thì chuyển sang màn hình nhập chi tiêu: số tiền, chi cho việc gì, tag, ngày chi. Lưu xong thì quay lại Tổng quan. [ASSUMPTION: chỉ số tiền là bắt buộc, có ba nút gợi ý là các khoản hay ghi nhất, và nút dấu cộng trong Chi tiêu cũng mở màn hình này]
+- Nút "Chi tiêu hôm nay" ở Tổng quan ghi tổng đã chi trong ngày, bấm vào thì chuyển sang màn hình nhập chi tiêu, theo thứ tự: ngày chi, số tiền, chi cho việc gì, tag, trả từ. "Chi cho việc gì" do Hannah tự gõ, app không liệt kê gợi ý. "Trả từ" liệt kê tên các tài khoản Hannah đang có. Lưu xong thì quay lại Tổng quan. [ASSUMPTION: chỉ số tiền là bắt buộc, và nút dấu cộng trong Chi tiêu cũng mở màn hình này]
 - [ASSUMPTION: khoản chi mặc định ghi vào hôm nay, và chọn được ngày khác khi ghi bù]
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
