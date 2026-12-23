@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.8.9
+version: 1.9.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -64,8 +64,8 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
   - **Chi tiêu:** số tiền đã chi và biểu đồ đường xem theo tuần hoặc tháng. Nút "Chi tiêu hôm nay" mở màn hình nhập chi tiêu.
   - **Cân nặng:** đã tăng hoặc giảm bao nhiêu kg, và đang tăng, giữ hay giảm.
   - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn. Card này và card Cân nặng là hai ô vuông nền trắng cạnh nhau.
-- Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên và ngày muốn đạt, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
-- Khi ghi việc, chọn được mục tiêu cho việc đó nếu đã có mục tiêu. Không bắt buộc.
+- Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên, ngày muốn đạt và mô tả nếu muốn ghi, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
+- Tạo mục tiêu xong thì tên mục tiêu trở thành một tag mới của Kế hoạch. Khi ghi việc, chọn tag đó để biết việc thuộc mục tiêu nào.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày và theo tháng, không có kiểu xem theo tuần. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tháng chỉ là cách xem]
@@ -98,7 +98,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Không làm**
 
-- Tiến độ của mục tiêu, và đánh dấu xong hay chưa xong trong phần Kế hoạch. Chọn mục tiêu cho việc chỉ để biết việc đó thuộc mục tiêu nào.
+- Tiến độ của mục tiêu, và đánh dấu xong hay chưa xong trong phần Kế hoạch. Tag mục tiêu chỉ để biết việc đó thuộc mục tiêu nào.
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
 - Cộng calo ăn vào mỗi ngày, chấm điểm món ăn, đếm chuỗi ngày liên tục. [ASSUMPTION: theo [nghiên cứu phần Sức khỏe](../research-suc-khoe/research-suc-khoe.md)]
@@ -118,10 +118,10 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 | Tên | Là gì | Trạng thái |
 |---|---|---|
-| Việc | Một dòng kế hoạch thuộc một ngày, có tag kế hoạch, có thể có giờ bắt đầu và kết thúc, có thể thuộc một mục tiêu kế hoạch | Không có |
-| Mục tiêu kế hoạch | Điều Hannah muốn đạt, gồm tên và ngày muốn đạt | Còn bao nhiêu ngày, đúng hôm nay, đã qua |
+| Việc | Một dòng kế hoạch thuộc một ngày, có tag kế hoạch, có thể có giờ bắt đầu và kết thúc | Không có |
+| Mục tiêu kế hoạch | Điều Hannah muốn đạt, gồm tên, ngày muốn đạt và mô tả không bắt buộc. Tên mục tiêu cũng là một tag kế hoạch | Còn bao nhiêu ngày, đúng hôm nay, đã qua |
 | Mô tả | Phần ghi thêm của một việc, có thể nhiều dòng, ví dụ các bước nhỏ. Không bắt buộc | Không có |
-| Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, và các tag người dùng tự tạo | |
+| Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, tên các mục tiêu, và các tag người dùng tự tạo | |
 | Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, và các tag người dùng tự tạo | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag chi tiêu [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag chi tiêu | Trong mức, gần chạm, vượt |
@@ -187,7 +187,9 @@ Saved for this epic:
 - [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tháng của Kế hoạch, phía trên lịch]
 - Có nhiều mục tiêu thì thanh mục tiêu trong Kế hoạch vẫn là một khối đứng yên, mỗi lần hiện một mục tiêu. Vuốt trái hoặc phải để lật sang mục tiêu khác ngay trong khối đó. [ASSUMPTION: xếp theo ngày muốn đạt gần nhất, có dấu chấm trang ở dưới, chỉ có một mục tiêu thì không hiện chấm]
 - [ASSUMPTION: đến ngày thì ghi "Hôm nay", sau đó ghi "Đã qua" mấy ngày. App không tự xóa mục tiêu. Card Mục tiêu có nút Thêm]
-- Bảng ghi việc có phần chọn mục tiêu, chỉ hiện khi đã có ít nhất một mục tiêu. [ASSUMPTION: mỗi việc chọn tối đa một mục tiêu, bấm lại lần nữa thì bỏ chọn. Tên mục tiêu hiện trên thẻ việc trong danh sách của ngày. Xóa mục tiêu thì các việc vẫn còn]
+- Dưới ô nhập tên mục tiêu có dòng chú thích: "Tên này sẽ thành một tag mới trong Kế hoạch." Tag này nằm chung với các tag khác khi ghi việc, không có phần chọn mục tiêu riêng.
+- [ASSUMPTION: đổi tên mục tiêu thì tag đổi theo. Xóa mục tiêu thì tag và các việc vẫn còn. Tên mục tiêu không được trùng với tag kế hoạch đã có. App tự chọn màu, mục tiêu đầu tiên màu hồng đỏ]
+- Mục tiêu có ô mô tả, không bắt buộc. [ASSUMPTION: mô tả hiện một dòng trong khối mục tiêu ở Kế hoạch, xem đủ khi bấm vào mục tiêu]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Tên việc là phần bắt buộc duy nhất. Bấm Lưu khi tên trống hoặc chỉ có dấu cách thì app không lưu, viền ô tên màu đỏ và ghi "Bạn chưa ghi tên việc." ngay dưới ô. Những phần đã điền vẫn giữ nguyên, gõ tên vào là hết báo lỗi.
 - Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website". Lưu tag xong thì quay lại việc đang ghi, tag mới được chọn sẵn.
