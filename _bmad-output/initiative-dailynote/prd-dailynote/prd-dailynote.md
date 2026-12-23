@@ -32,6 +32,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
+- **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
@@ -122,21 +123,21 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 
 [ASSUMPTION: làm E01 trước, vì tag và cách lưu dữ liệu ở đây được hai phần kia dùng lại]
 
-### E01: Task và goal
+### E01: Kế hoạch
 
 - Sở hữu CAP-1, CAP-2, CAP-3, CAP-8.
 - Hannah mở app từ màn hình chính, ghi task mỗi ngày, đặt goal tuần và tháng.
 - Kiểm tra được: goal có 10 task, đánh dấu xong 5 task thì hiện 50%.
 - Tác động OKR-1, OKR-2. Không cần epic nào khác.
 
-### E02: Chi tiêu và budget
+### E02: Chi tiêu
 
 - Sở hữu CAP-4, CAP-5, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, biết còn bao nhiêu trong budget tháng.
 - Kiểm tra được: ghi một khoản chi làm vượt budget thì app báo ngay.
 - Tác động OKR-1, OKR-3. Cần tag và cách lưu dữ liệu từ E01.
 
-### E03: Cân nặng và số đo
+### E03: Sức khỏe
 
 - Sở hữu CAP-6, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
