@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.5
+version: 1.6.6
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -191,9 +191,10 @@ Saved for this epic:
 Saved for this epic:
 
 - Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
-- Biểu đồ chi tiêu ở Tổng quan chỉ cộng từ các khoản chi đã ghi, không ước tính. Tổng trên biểu đồ luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ.
-- [ASSUMPTION: kiểu Tuần mỗi điểm là một ngày, kiểu Tháng mỗi điểm là một tuần. Phía sau có mảng màu nhạt của tuần trước hoặc tháng trước, chưa có dữ liệu thì không hiện. Ngày chưa tới thì chưa vẽ, ngày không ghi khoản nào tính là 0]
-- Biểu đồ vẽ đường cong mềm trên nền ombre cùng màu với phần đó, và chỉ hiện số tiền của một điểm. Chạm vào ngày hoặc tuần khác để xem số ở đó. Biểu đồ cân nặng dùng cùng kiểu.
+- Biểu đồ chi tiêu ở Tổng quan là tổng đã chi cộng dồn trong tuần hoặc trong tháng. Nét liền chỉ cộng từ các khoản đã ghi, và luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ.
+- Từ hôm nay trở đi, nét đứt là số dự kiến tới cuối tuần hoặc cuối tháng, ghi rõ là "Dự kiến". Nếu số dự kiến cuối tháng cao hơn budget thì app ghi "có thể vượt budget".
+- [ASSUMPTION: dự kiến tính theo mức chi trung bình mỗi ngày của 14 ngày gần nhất. Mảng màu nhạt là khoảng dao động, lấy theo tuần chi ít hơn và tuần chi nhiều hơn trong 14 ngày đó, nới thêm 10% mỗi phía. Chưa đủ 14 ngày ghi thì chưa hiện dự kiến]
+- Biểu đồ có trục số, lưới mờ, nét thẳng mảnh và một chấm ở hôm nay, dùng màu của phần đó. Biểu đồ cân nặng dùng cùng kiểu, nét đứt là mức mong muốn.
 - [ASSUMPTION: khoản chi mặc định ghi vào hôm nay, và chọn được ngày khác khi ghi bù]
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
