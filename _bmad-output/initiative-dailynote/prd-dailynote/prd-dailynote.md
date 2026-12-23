@@ -56,7 +56,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 **Làm bây giờ**
 
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
-- Ghi các việc dự định làm mỗi ngày. Một việc có thể có nhiều ý nhỏ bên trong.
+- Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
 - Kiểu xem Ngày có dải bảy ngày trong tuần và khung giờ, mỗi việc nằm đúng giờ của nó.
 - Đặt giờ bắt đầu và kết thúc cho việc. [ASSUMPTION: không bắt buộc, việc không có giờ nằm riêng phía trên khung giờ]
@@ -101,7 +101,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Tên | Là gì | Trạng thái |
 |---|---|---|
 | Việc | Một dòng kế hoạch thuộc một ngày, có tag kế hoạch, có thể có giờ bắt đầu và kết thúc | Không có |
-| Ý nhỏ | Một bước nhỏ bên trong một việc | Không có |
+| Mô tả | Phần ghi thêm của một việc, có thể nhiều dòng, ví dụ các bước nhỏ. Không bắt buộc | Không có |
 | Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, và các tag người dùng tự tạo | |
 | Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, và các tag người dùng tự tạo | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag chi tiêu [ASSUMPTION: tính bằng VND] | |
@@ -124,7 +124,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 | ID | Khả năng | Epic | OKR |
 |---|---|---|---|
-| CAP-1 | **Việc và ý nhỏ** | E01 | OKR-1 |
+| CAP-1 | **Việc và mô tả** | E01 | OKR-1 |
 | CAP-2 | **Lịch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
 | CAP-3 | **Tag có sẵn và tag tự tạo** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
