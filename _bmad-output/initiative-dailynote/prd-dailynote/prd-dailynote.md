@@ -68,7 +68,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
-- Chọn mục tiêu cân nặng: giảm cân, giữ cân hoặc tăng cân. Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
+- Chọn mục tiêu cân nặng ở bước đầu tiên của Sức khỏe: giảm cân, giữ cân hoặc tăng cân. Đổi lại sau trong mục "Đổi mục tiêu". Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
 - Đặt ngày muốn đạt, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
@@ -178,14 +178,15 @@ Saved for this epic:
 
 Saved for this epic:
 
-- Khi bắt đầu, nhập cân nặng bắt đầu và số đo bắt đầu.
+- Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
+- Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe.
+- Chọn mục tiêu xong, nhập cân nặng bắt đầu và số đo bắt đầu.
 - Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn.
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
 - [ASSUMPTION: app báo khi mức mong muốn ngược với mục tiêu, ví dụ chọn giảm cân nhưng nhập số cao hơn cân nặng hiện tại]
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
 - Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
-- Cho phép chọn mục tiêu giữ cân, tăng cân, giảm cân.
-- [ASSUMPTION: đổi được mục tiêu và mức mong muốn bất cứ lúc nào]
+- [ASSUMPTION: mục "Đổi mục tiêu" cũng là chỗ sửa mức mong muốn. Đổi sang mục tiêu khác thì mức bắt đầu tính lại từ cân nặng hiện tại, các số đã ghi vẫn giữ nguyên]
 - [ASSUMPTION: giảm cân đạt khi cân nặng bằng hoặc thấp hơn mức mong muốn, tăng cân đạt khi bằng hoặc cao hơn]
 - [ASSUMPTION: giữ cân nghĩa là ở trong khoảng 1,5 kg quanh mức muốn giữ. Mục tiêu này không có lúc "đạt xong", app chỉ báo khi ra khỏi khoảng đó]
 - [ASSUMPTION: tốc độ tham khảo khi nhắc nhẹ là giảm khoảng 0,5 đến 0,9 kg mỗi tuần ([CDC](https://www.cdc.gov/healthy-weight-growth/losing-weight)), tăng khoảng 0,25 đến 0,5% cân nặng mỗi tuần, số này dành cho người tập thể hình ([Iraki, 2019](https://pubmed.ncbi.nlm.nih.gov/31247944/))]
