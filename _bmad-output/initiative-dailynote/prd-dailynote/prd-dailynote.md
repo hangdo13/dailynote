@@ -33,6 +33,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
+- **Kế hoạch và Sức khỏe tách riêng:** Kế hoạch dành cho mục tiêu trong đời. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe, có cách theo dõi riêng.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
@@ -55,22 +56,26 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 **Làm bây giờ**
 
 - Ghi task mỗi ngày, đánh dấu khi xong. Một task có thể có nhiều subtask.
-- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong.
+- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong. Goal tuần có thể thuộc một goal tháng, không bắt buộc. [ASSUMPTION]
+- Task lặp lại, ví dụ 3 lần mỗi tuần thì tính là 3 task. [ASSUMPTION]
 - Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
 - Chọn mục tiêu cân nặng: giảm cân, giữ cân hoặc tăng cân. Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
+- Đặt ngày muốn đạt, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
 - Xuất dữ liệu ra một file và nạp lại từ file đó. [ASSUMPTION: Hannah muốn có tính năng này]
 
 **Để sau**
 
+- Thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
 **Không làm**
 
+- Nối mục tiêu Sức khỏe với goal hoặc task của Kế hoạch.
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
 - Kết nối ngân hàng, tư vấn y tế. [ASSUMPTION]
@@ -90,7 +95,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 |---|---|---|
 | Task | Một việc cần làm trong một ngày, có tag, có thể thuộc một goal [ASSUMPTION: mỗi task thuộc tối đa một goal] | Chưa xong, đã xong |
 | Subtask | Một bước nhỏ trong một task | Chưa xong, đã xong |
-| Goal | Điều muốn đạt trong một tuần hoặc một tháng, gồm nhiều task | Đang làm, đã đạt |
+| Goal | Mục tiêu trong đời của Hannah, đặt cho một tuần hoặc một tháng, gồm nhiều task. Không dùng cho cân nặng và số đo | Đang làm, đã đạt |
 | Tag | Nhãn đơn giản gắn vào task và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
@@ -159,6 +164,7 @@ Saved for this epic:
 - [ASSUMPTION: đổi được mục tiêu và mức mong muốn bất cứ lúc nào]
 - [ASSUMPTION: giảm cân đạt khi cân nặng bằng hoặc thấp hơn mức mong muốn, tăng cân đạt khi bằng hoặc cao hơn]
 - [ASSUMPTION: giữ cân nghĩa là ở trong khoảng 1,5 kg quanh mức muốn giữ. Mục tiêu này không có lúc "đạt xong", app chỉ báo khi ra khỏi khoảng đó]
+- [ASSUMPTION: tốc độ tham khảo khi nhắc nhẹ là giảm khoảng 0,5 đến 0,9 kg mỗi tuần ([CDC](https://www.cdc.gov/healthy-weight-growth/losing-weight)), tăng khoảng 0,25 đến 0,5% cân nặng mỗi tuần, số này dành cho người tập thể hình ([Iraki, 2019](https://pubmed.ncbi.nlm.nih.gov/31247944/))]
 
 Số đo khi tập gym, cách đo theo [ExRx, dẫn ACSM](https://exrx.net/Testing/Circumferences):
 
@@ -187,6 +193,7 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 |---|---|---|---|
 | OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
 | OQ-3 | **Task chưa xong:** tự chuyển sang hôm sau hay ở lại ngày cũ | Hannah | Bắt đầu E01 |
+| OQ-5 | **Goal dài hạn:** có cần goal dài hơn một tháng không, ví dụ một năm | Hannah | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
 Rủi ro:
