@@ -179,7 +179,7 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 
 - Đo cùng một vị trí và cùng một cách mỗi lần, bên phải cơ thể, 2 đến 3 lần rồi lấy trung bình ([ExRx](https://exrx.net/Testing/Circumferences)).
 - Đo mỗi tuần, hai tuần hoặc một tháng một lần. Đo mỗi ngày chủ yếu bắt được sai số ([MacroFactor](https://help.macrofactorapp.com/en/articles/350-tips-for-taking-good-body-measurements)).
-- Cân buổi sáng, sau khi đi vệ sinh, trước khi ăn uống. Lên xuống một, hai kg giữa các ngày hiếm khi là thay đổi mỡ ([Houston Methodist](https://www.houstonmethodist.org/blog/articles/2026/nov/how-often-should-you-weigh-yourself/)).
+- Cân buổi sáng, sau khi đi vệ sinh, trước khi ăn uống. Lên xuống vài pound (khoảng hơn 1 kg) giữa các ngày hiếm khi là thay đổi mỡ ([Houston Methodist](https://www.houstonmethodist.org/blog/articles/2026/nov/how-often-should-you-weigh-yourself/)).
 
 ## Deferred decisions and risks
 
