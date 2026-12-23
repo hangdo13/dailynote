@@ -186,7 +186,7 @@ Saved for this epic:
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
 - Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe.
 - Chọn mục tiêu xong, nhập cân nặng bắt đầu và số đo bắt đầu.
-- Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn.
+- Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn. Phần mong muốn hiện đủ các số đo như phần hiện tại, kể cả số chưa ghi mức hiện tại.
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
 - [ASSUMPTION: app báo khi mức mong muốn ngược với mục tiêu, ví dụ chọn giảm cân nhưng nhập số cao hơn cân nặng hiện tại]
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
