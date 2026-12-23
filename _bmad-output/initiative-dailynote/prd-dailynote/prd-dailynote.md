@@ -59,7 +59,8 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 - Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
-- Ghi cân nặng và số đo, bắt đầu từ mức ban đầu, đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
+- Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
+- Chọn mục tiêu cân nặng: giảm cân, giữ cân hoặc tăng cân. Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
 - Xuất dữ liệu ra một file và nạp lại từ file đó. [ASSUMPTION: Hannah muốn có tính năng này]
@@ -94,6 +95,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
+| Mục tiêu cân nặng | Hướng Hannah chọn cho cân nặng | Giảm cân, giữ cân, tăng cân |
 | Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt, khác với goal của phần Kế hoạch | Đang theo, đã đạt |
 
 **Cách tính tiến độ goal:** số task đã xong chia cho tổng số task của goal. Goal có 10 task, xong 5 task thì tiến độ là 50%. Subtask không tính riêng vào tiến độ. [ASSUMPTION: task có subtask được tính là xong khi mọi subtask đã xong]
@@ -143,7 +145,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 
 - Sở hữu CAP-6, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
-- Kiểm tra được: khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mục tiêu tiếp theo.
+- Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mục tiêu tiếp theo.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 Saved for this epic:
@@ -152,13 +154,37 @@ Saved for this epic:
 - Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn.
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mục tiêu tiếp theo.
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
-- [ASSUMPTION: mức mong muốn có thể cao hơn hoặc thấp hơn mức bắt đầu, và sửa được bất cứ lúc nào]
+- Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
+- Cho phép chọn mục tiêu giữ cân, tăng cân, giảm cân.
+- [ASSUMPTION: đổi được mục tiêu và mức mong muốn bất cứ lúc nào]
+- [ASSUMPTION: giảm cân đạt khi cân nặng bằng hoặc thấp hơn mức mong muốn, tăng cân đạt khi bằng hoặc cao hơn]
+- [ASSUMPTION: giữ cân nghĩa là ở trong khoảng 1,5 kg quanh mức muốn giữ. Mục tiêu này không có lúc "đạt xong", app chỉ báo khi ra khỏi khoảng đó]
+
+Số đo khi tập gym, cách đo theo [ExRx, dẫn ACSM](https://exrx.net/Testing/Circumferences):
+
+| Số đo | Hiện sẵn hay thêm khi cần [ASSUMPTION] | Đo ở đâu |
+|---|---|---|
+| Eo | Hiện sẵn | Chỗ nhỏ nhất, trên rốn |
+| Hông | Hiện sẵn | Chỗ lớn nhất của hông hoặc mông |
+| Ngực | Hiện sẵn | Ngang núm vú |
+| Bắp tay | Hiện sẵn | Giữa vai và khuỷu tay, thả lỏng tay |
+| Đùi | Hiện sẵn | Chỗ lớn nhất, ngay dưới mông |
+| Bụng | Thêm khi cần | Ngang rốn |
+| Bắp chân | Thêm khi cần | Chỗ lớn nhất giữa gối và cổ chân |
+| Vai | Thêm khi cần | Chỗ lớn nhất quanh hai vai |
+| Cẳng tay | Thêm khi cần | Chỗ lớn nhất |
+| Cổ | Thêm khi cần | Chỗ lớn nhất, dưới yết hầu |
+
+Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
+
+- Đo cùng một vị trí và cùng một cách mỗi lần, bên phải cơ thể, 2 đến 3 lần rồi lấy trung bình ([ExRx](https://exrx.net/Testing/Circumferences)).
+- Đo mỗi tuần, hai tuần hoặc một tháng một lần. Đo mỗi ngày chủ yếu bắt được sai số ([MacroFactor](https://help.macrofactorapp.com/en/articles/350-tips-for-taking-good-body-measurements)).
+- Cân buổi sáng, sau khi đi vệ sinh, trước khi ăn uống. Lên xuống một, hai kg giữa các ngày hiếm khi là thay đổi mỡ ([Houston Methodist](https://www.houstonmethodist.org/blog/articles/2026/nov/how-often-should-you-weigh-yourself/)).
 
 ## Deferred decisions and risks
 
 | ID | Câu hỏi | Ai quyết định | Cần trước khi |
 |---|---|---|---|
-| OQ-1 | **Các số đo cần ghi:** ngoài cân nặng còn đo gì, ví dụ eo, hông, ngực | Hannah | Bắt đầu E03 |
 | OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
 | OQ-3 | **Task chưa xong:** tự chuyển sang hôm sau hay ở lại ngày cũ | Hannah | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
