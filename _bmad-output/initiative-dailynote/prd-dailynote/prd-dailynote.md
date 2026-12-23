@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.11.1
+version: 1.12.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -129,7 +129,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Tài khoản | Một nơi Hannah để tiền, gồm tên và số tiền đang có, ví dụ tiền mặt, ngân hàng, tiết kiệm. App không kết nối với ngân hàng | |
 | Tổng tài sản | Tổng số tiền của mọi tài khoản | Chưa nhập, đã nhập |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag chi tiêu | Trong mức, gần chạm, vượt |
-| Budget riêng | Số tiền dự định chi cho một việc, ví dụ Du lịch, không tính theo tháng. Tên budget riêng cũng là một tag chi tiêu | Trong mức, gần chạm, vượt |
+| Budget riêng | Số tiền dự định chi cho một việc, ví dụ Du lịch, lấy từ một tài khoản, không tính theo tháng. Tên budget riêng cũng là một tag chi tiêu | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
 | Mục tiêu cân nặng | Hướng Hannah chọn cho cân nặng | Giảm cân, giữ cân, tăng cân |
 | Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt | Đang theo, đã đạt |
@@ -229,7 +229,8 @@ Saved for this epic:
 - Card Tổng tài sản ghi tổng, danh sách tài khoản kèm số tiền, và nút thêm tài khoản. [ASSUMPTION: chạm vào một tài khoản để sửa tên, sửa số tiền hoặc xóa. Tên tài khoản không được trống hoặc trùng nhau]
 - [ASSUMPTION: khi ghi khoản chi, Hannah chọn trả từ tài khoản nào, mặc định là tài khoản dùng lần trước. Số tiền tự trừ vào tài khoản đó, trừ khoản có ngày chi trước ngày cập nhật vì số đã nhập tính rồi. Tài khoản không đủ tiền thì vẫn lưu và hiện số âm]
 - [ASSUMPTION: app chưa có phần ghi thu nhập hoặc chuyển tiền giữa các tài khoản, nên khi đó Hannah tự sửa số tiền của tài khoản]
-- Budget riêng gồm tên và số tiền dự định chi, tạo ngay trong phần Chi tiêu. [ASSUMPTION: tên budget tự thành một tag chi tiêu, ghi khoản chi với tag đó thì trừ vào budget này. Không giới hạn thời gian, cộng qua nhiều tháng]
+- Budget riêng gồm tên, số tiền dự định chi và tài khoản lấy tiền, tạo ngay trong phần Chi tiêu. Card budget ghi rõ lấy từ tài khoản nào. [ASSUMPTION: tên budget tự thành một tag chi tiêu, ghi khoản chi với tag đó thì trừ vào budget này. Không giới hạn thời gian, cộng qua nhiều tháng]
+- [ASSUMPTION: tạo budget riêng chưa trừ tiền trong tài khoản, chỉ khoản chi mới trừ. Khi ghi khoản chi với tag của budget đó, "Trả từ" chọn sẵn tài khoản của budget, và Hannah đổi được sang tài khoản khác]
 - [ASSUMPTION: khoản chi thuộc budget riêng vẫn nằm trong tổng đã chi và donut chart của tháng, nhưng không tính vào budget chung của tháng. App ghi rõ số không tính dưới biểu đồ]
 - [ASSUMPTION: xóa budget riêng thì tag và các khoản chi cũ vẫn còn. Xóa tài khoản thì các khoản chi cũ vẫn còn]
 
