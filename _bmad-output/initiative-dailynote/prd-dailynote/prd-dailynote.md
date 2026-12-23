@@ -64,6 +64,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Sửa và xóa mọi thứ đã ghi. [ASSUMPTION]
 - Gắn tag cho việc trong Kế hoạch: Công việc, Giải trí, Làm đẹp, Cá nhân.
 - Gắn tag cho khoản chi trong Chi tiêu: Bản thân, Gia đình, Nhà cửa, Học tập.
+- Tự tạo tag riêng, ngoài các tag có sẵn. App gợi ý ví dụ khi tạo, như tag theo tên dự án: "Dự án website". [ASSUMPTION: tạo được ở cả Kế hoạch và Chi tiêu, tag tạo ở phần nào chỉ dùng cho phần đó]
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
@@ -101,8 +102,8 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 |---|---|---|
 | Việc | Một dòng kế hoạch thuộc một ngày, có tag kế hoạch, có thể có giờ bắt đầu và kết thúc | Không có |
 | Ý nhỏ | Một bước nhỏ bên trong một việc | Không có |
-| Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân | |
-| Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập [ASSUMPTION: Hannah tự thêm được tag vào cả hai bộ] | |
+| Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, và các tag người dùng tự tạo | |
+| Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, và các tag người dùng tự tạo | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag chi tiêu [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag chi tiêu | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
@@ -125,7 +126,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 |---|---|---|---|
 | CAP-1 | **Việc và ý nhỏ** | E01 | OKR-1 |
 | CAP-2 | **Lịch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
-| CAP-3 | **Tag có màu, hai bộ riêng** | E01, E02 | OKR-1 |
+| CAP-3 | **Tag có sẵn và tag tự tạo** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
 | CAP-6 | **Cân nặng, số đo và mức mong muốn** | E03 | OKR-4 |
@@ -146,6 +147,11 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 Saved for this epic:
 
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
+- Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website".
+- [ASSUMPTION: tag mới gồm tên và một màu chọn từ bảng màu của app]
+- [ASSUMPTION: không tạo được hai tag trùng tên trong cùng một phần]
+- [ASSUMPTION: đổi được tên và màu của tag, các việc cũ cập nhật theo]
+- [ASSUMPTION: xóa tag thì các việc cũ vẫn còn, chỉ mất tag đó]
 - [ASSUMPTION: chỉ nhập giờ bắt đầu thì việc dài 1 tiếng]
 - [ASSUMPTION: hai việc trùng giờ nằm cạnh nhau trong khung giờ]
 
@@ -158,6 +164,7 @@ Saved for this epic:
 
 Saved for this epic:
 
+- Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
 - App báo "gần chạm" khi chi đến 80% budget.
