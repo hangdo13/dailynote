@@ -34,7 +34,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
-- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag và cảnh báo.
+- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, cảnh báo và các card ở Tổng quan. Tổng quan trình bày dạng card có hình minh họa.
 - **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
@@ -56,7 +56,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
-- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu tháng này và cân nặng so với mức mong muốn. Bấm vào phần nào thì mở phần đó.
+- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu tháng này, phần trăm chi theo tag và thay đổi cân nặng. Bấm vào phần nào thì mở phần đó.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
@@ -149,7 +149,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 Saved for this epic:
 
-- [ASSUMPTION: Tổng quan hiện tối đa ba việc hôm nay, và nút thêm ở đó cho chọn ghi việc, khoản chi hoặc cân nặng]
+- [ASSUMPTION: Tổng quan hiện mọi việc hôm nay, vuốt ngang để xem hết, và nút thêm ở đó cho chọn ghi việc, khoản chi hoặc cân nặng]
 - [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website".
