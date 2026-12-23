@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.8.1
+version: 1.8.2
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -63,7 +63,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
   - **Mục tiêu:** các mục tiêu, ngày muốn đạt và số ngày còn lại.
   - **Chi tiêu:** số tiền đã chi và biểu đồ đường xem theo tuần hoặc tháng. Nút "Chi tiêu hôm nay" mở màn hình nhập chi tiêu.
   - **Cân nặng:** đã tăng hoặc giảm bao nhiêu kg, và đang tăng, giữ hay giảm.
-  - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn.
+  - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn. Card này và card Cân nặng là hai ô vuông cạnh nhau.
 - Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên và ngày muốn đạt, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
