@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.3
+version: 1.6.4
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -58,7 +58,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
-- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu tháng này, phần trăm chi theo tag, thay đổi cân nặng và số buổi tập trong tuần. Bấm vào phần nào thì mở phần đó.
+- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu bằng một biểu đồ đường xem theo tuần hoặc tháng, phần trăm chi theo tag, cân nặng đang tăng, giữ hay giảm, và số buổi tập trong tuần. Bấm vào phần nào thì mở phần đó.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
@@ -191,6 +191,9 @@ Saved for this epic:
 Saved for this epic:
 
 - Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
+- Biểu đồ chi tiêu ở Tổng quan chỉ cộng từ các khoản chi đã ghi, không ước tính. Tổng trên biểu đồ luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ.
+- [ASSUMPTION: kiểu Tuần mỗi điểm là một ngày, kèm nét đứt của tuần trước. Kiểu Tháng mỗi điểm là một tuần. Ngày chưa tới thì chưa vẽ, ngày không ghi khoản nào tính là 0]
+- [ASSUMPTION: khoản chi mặc định ghi vào hôm nay, và chọn được ngày khác khi ghi bù]
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
 - App báo "gần chạm" khi chi đến 80% budget.
@@ -227,6 +230,8 @@ Saved for this epic:
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
 - [ASSUMPTION: app báo khi mức mong muốn ngược với mục tiêu, ví dụ chọn giảm cân nhưng nhập số cao hơn cân nặng hiện tại]
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
+- Tổng quan cho biết cân nặng đang tăng, đang giữ hay đang giảm, tính từ các lần cân đã ghi. Mới cân một lần thì ghi "Chưa rõ" và nhắc cân thêm một lần nữa.
+- [ASSUMPTION: so lần cân mới nhất với lần cân gần mốc 4 tuần trước nhất, chưa đủ 4 tuần thì so với lần đầu. Lệch dưới 0,5 kg là đang giữ]
 - Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
 - [ASSUMPTION: mục "Đổi mục tiêu" cũng là chỗ sửa mức mong muốn. Đổi sang mục tiêu khác thì mức bắt đầu tính lại từ cân nặng hiện tại, các số đã ghi vẫn giữ nguyên]
 - [ASSUMPTION: giảm cân đạt khi cân nặng bằng hoặc thấp hơn mức mong muốn, tăng cân đạt khi bằng hoặc cao hơn]
