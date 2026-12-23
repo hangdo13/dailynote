@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.12.0
+version: 1.13.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -77,6 +77,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Gắn tag cho khoản chi trong Chi tiêu: Bản thân, Gia đình, Nhà cửa, Học tập.
 - Tự tạo tag riêng, ngoài các tag có sẵn. App gợi ý ví dụ khi tạo, như tag theo tên dự án: "Dự án website". [ASSUMPTION: tạo được ở cả Kế hoạch và Chi tiêu, tag tạo ở phần nào chỉ dùng cho phần đó]
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu, kèm donut chart chi theo tag trong tháng.
+- Ghi tiền thu, cộng vào một tài khoản, và chọn được budget riêng để thêm tiền vào.
 - Nhập số tiền đang có theo từng tài khoản khi vào Chi tiêu lần đầu, và thêm tài khoản mới sau này. Tổng tài sản nằm trên một card ở đầu phần Chi tiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Tạo budget riêng cho một việc, ví dụ du lịch.
@@ -95,7 +96,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Để sau**
 
-- Ghi thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
+- Mục tiêu tiết kiệm, khi Hannah đã quen ghi thu chi. [ASSUMPTION]
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
 **Không làm**
@@ -126,6 +127,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, tên các mục tiêu, và các tag người dùng tự tạo | |
 | Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, tên các budget riêng, và các tag người dùng tự tạo | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag chi tiêu [ASSUMPTION: tính bằng VND] | |
+| Tiền thu | Số tiền nhận được trong một ngày, cộng vào một tài khoản, có thể thêm vào một budget riêng | |
 | Tài khoản | Một nơi Hannah để tiền, gồm tên và số tiền đang có, ví dụ tiền mặt, ngân hàng, tiết kiệm. App không kết nối với ngân hàng | |
 | Tổng tài sản | Tổng số tiền của mọi tài khoản | Chưa nhập, đã nhập |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag chi tiêu | Trong mức, gần chạm, vượt |
@@ -157,7 +159,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-1 | **Việc và mô tả** | E01 | OKR-1 |
 | CAP-2 | **Lịch ngày, tháng và việc lặp lại** | E01 | OKR-1 |
 | CAP-3 | **Tag có sẵn và tag tự tạo** | E01, E02 | OKR-1 |
-| CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
+| CAP-4 | **Ghi thu chi và tài khoản** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
 | CAP-6 | **Cân nặng, số đo và mức mong muốn** | E03 | OKR-4 |
 | CAP-7 | **Lịch nhắc** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
@@ -212,6 +214,7 @@ Saved for this epic:
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Kiểm tra được: tổng tài sản là 48.500.000 đ, ghi khoản chi 500.000 đ hôm nay trả từ Tiền mặt thì Tiền mặt giảm 500.000 đ và tổng hiện 48.000.000 đ.
 - Kiểm tra được: tạo budget riêng Du lịch 10.000.000 đ, ghi khoản chi 2.400.000 đ với tag Du lịch thì budget đó còn 7.600.000 đ.
+- Kiểm tra được: ghi tiền thu 1.000.000 đ vào Tiết kiệm và chọn budget Du lịch thì Tiết kiệm tăng 1.000.000 đ, budget Du lịch còn thêm 1.000.000 đ, tổng đã chi trong tháng không đổi.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
 
 Saved for this epic:
@@ -228,7 +231,11 @@ Saved for this epic:
 - Lần đầu vào Chi tiêu, app hiện màn hình nhập số tiền đang có trước: mỗi tài khoản gồm tên và số tiền, thêm được nhiều tài khoản. Bấm "Bắt đầu" thì vào phần Chi tiêu. [ASSUMPTION: có nút "Để sau" cho người chưa muốn nhập, khi đó card Tổng tài sản ghi "Chưa nhập"]
 - Card Tổng tài sản ghi tổng, danh sách tài khoản kèm số tiền, và nút thêm tài khoản. [ASSUMPTION: chạm vào một tài khoản để sửa tên, sửa số tiền hoặc xóa. Tên tài khoản không được trống hoặc trùng nhau]
 - [ASSUMPTION: khi ghi khoản chi, Hannah chọn trả từ tài khoản nào, mặc định là tài khoản dùng lần trước. Số tiền tự trừ vào tài khoản đó, trừ khoản có ngày chi trước ngày cập nhật vì số đã nhập tính rồi. Tài khoản không đủ tiền thì vẫn lưu và hiện số âm]
-- [ASSUMPTION: app chưa có phần ghi thu nhập hoặc chuyển tiền giữa các tài khoản, nên khi đó Hannah tự sửa số tiền của tài khoản]
+- Màn hình ghi có hai lựa chọn Tiền chi và Tiền thu. Tiền thu gồm: ngày thu, số tiền, thu từ đâu, thêm vào budget (không bắt buộc), cộng vào tài khoản nào. [ASSUMPTION: chỉ số tiền là bắt buộc, "Thu từ đâu" do Hannah tự gõ, và màn hình mở sẵn ở Tiền chi]
+- [ASSUMPTION: chọn budget thì số tiền của budget riêng đó tăng đúng bằng tiền thu, và "Cộng vào" chọn sẵn tài khoản của budget. Hannah đổi được sang tài khoản khác. Tiền thu không thêm vào budget tháng]
+- [ASSUMPTION: tiền thu có ngày trước ngày cập nhật của tài khoản thì không cộng, vì số đã nhập tính rồi]
+- [ASSUMPTION: tiền thu không nằm trong tổng đã chi, donut chart hay biểu đồ ở Tổng quan. Danh sách "Thu chi gần đây" hiện cả hai, tiền thu có dấu cộng]
+- [ASSUMPTION: app chưa có phần chuyển tiền giữa các tài khoản, nên khi đó Hannah tự sửa số tiền của tài khoản]
 - Budget riêng gồm tên, số tiền dự định chi và tài khoản lấy tiền, tạo ngay trong phần Chi tiêu. Card budget ghi rõ lấy từ tài khoản nào. [ASSUMPTION: tên budget tự thành một tag chi tiêu, ghi khoản chi với tag đó thì trừ vào budget này. Không giới hạn thời gian, cộng qua nhiều tháng]
 - [ASSUMPTION: tạo budget riêng chưa trừ tiền trong tài khoản, chỉ khoản chi mới trừ. Khi ghi khoản chi với tag của budget đó, "Trả từ" chọn sẵn tài khoản của budget, và Hannah đổi được sang tài khoản khác]
 - [ASSUMPTION: khoản chi thuộc budget riêng vẫn nằm trong tổng đã chi và donut chart của tháng, nhưng không tính vào budget chung của tháng. App ghi rõ số không tính dưới biểu đồ]
