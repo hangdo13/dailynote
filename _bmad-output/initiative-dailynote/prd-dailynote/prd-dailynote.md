@@ -5,83 +5,156 @@ version: 1.5.0
 status: draft
 created: "2026-12-23"
 updated: "2026-12-23"
-sources: ["Yêu cầu của Hannah trong chat, 2026-12-23"]
+sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
 ---
 
 # dailynote
 
+Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, Hannah chưa xác nhận.
+
 ## Table of Contents
-<!-- open -->
+
+- [Problem and users](#problem-and-users): app này là gì, cho ai
+- [OKRs](#okrs): thế nào là đáng dùng
+- [Scope and non-goals](#scope-and-non-goals): làm gì, để sau, không làm
+- [Invariants](#invariants): những điều luôn phải đúng
+- [Shared nouns and seams](#shared-nouns-and-seams): task, goal, tag, budget nghĩa là gì
+- [Journeys](#journeys): một ngày, một tuần, một tháng dùng app
+- [Capabilities Matrix](#capabilities-matrix): khả năng nào thuộc phần nào
+- [Epic map](#epic-map): ba phần và thứ tự làm
+- [Deferred decisions and risks](#deferred-decisions-and-risks): câu hỏi còn mở và rủi ro
 
 ## Problem and users
-dailynote là app mobile cho cá nhân, gom ba việc vào một chỗ: việc cần làm mỗi ngày, cân nặng và số đo, chi tiêu mỗi ngày.
 
-Lời của Hannah: "Tạo 1 mobile app cho cá nhân, dùng để lưu lại các việc cần làm mỗi ngày, lưu lại số cân nặng, số đo, nhắc nhỏ cập nhật sau mỗi 1 tuần để chăm lo sức khỏe. Lưu lại các khoản chi tiêu mỗi ngày để đo chi tiêu nhắc nhỏ sử dụng, nhắc nhỏ cài budget"
+Người đọc bản này là Hannah và các agent sẽ thiết kế và viết code.
 
-- **Người dùng:** chỉ một mình Hannah, trên iPhone. App không dành cho người khác.
-- **Vấn đề:** hiện việc cần làm, cân nặng, số đo và chi tiêu chưa được ghi ở đâu, nên app bắt đầu từ thói quen mới, không có dữ liệu cũ để chuyển sang.
-- **Sản phẩm mới:** repo chưa có code.
+Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa được ghi ở đâu. dailynote gom cả ba vào một chỗ, giúp Hannah đi tới goal của tuần và tháng, chăm lo sức khỏe và giữ chi tiêu trong budget.
+
+- **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
+- **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
-<!-- open -->
+
+**Mục tiêu: việc ghi chép trở thành thói quen và giúp Hannah đạt goal.**
+
+[ASSUMPTION: toàn bộ các số trong bảng]
+
+| ID | Đo điều gì | Hôm nay | Tạm được | Tốt | Xuất sắc | Cách đo | Epic |
+|---|---|---|---|---|---|---|---|
+| OKR-1 | **Ghi đều:** số ngày có ghi ít nhất một task hoặc khoản chi, trong 30 ngày đầu | 0 | 15 | 22 | 28 | Đếm từ dữ liệu trong app, xem sau 30 ngày | E01, E02 |
+| OKR-2 | **Tiến độ goal:** % trung bình của các goal tháng khi hết tháng | Chưa có | 40% | 60% | 80% | Tiến độ goal trong app, xem cuối tháng | E01 |
+| OKR-3 | **Giữ budget:** số tháng không vượt budget, trong 3 tháng đầu | Chưa có | 1 | 2 | 3 | Tổng chi so với budget trong app, xem cuối mỗi tháng | E02 |
+| OKR-4 | **Theo dõi sức khỏe:** số tuần có cập nhật cân nặng hoặc số đo, trong 8 tuần đầu | 0 | 4 | 6 | 8 | Đếm từ dữ liệu trong app, xem sau 8 tuần | E03 |
+
+Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì tiến độ goal (OKR-2) cao nhưng không có ý nghĩa, nên xem kèm số task trong mỗi goal.
 
 ## Scope and non-goals
-<!-- open -->
-Trong phạm vi:
 
-- Ghi việc cần làm mỗi ngày.
-- Lên plan và đặt goal cho tuần và tháng.
-- Gắn tag đơn giản cho mỗi việc và mỗi khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa. [ASSUMPTION: việc và chi tiêu dùng chung một bộ tag, và Hannah tự thêm được tag]
-- Lưu cân nặng và số đo, nhắc cập nhật mỗi tuần.
-- Lưu các khoản chi tiêu mỗi ngày và xem đã chi bao nhiêu.
-- Nhắc về việc chi tiêu. [ASSUMPTION: nhắc khi chi gần chạm hoặc vượt budget]
-- Nhắc cài budget. [ASSUMPTION: mỗi tháng một lần]
+**Làm bây giờ**
 
-Cách nhắc:
+- Ghi task mỗi ngày, đánh dấu khi xong. Một task có thể có nhiều subtask.
+- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong.
+- Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
+- Ghi chi tiêu mỗi ngày, cài budget, xem đã chi bao nhiêu.
+- Ghi cân nặng và số đo.
+- Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
+- Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
+- Xuất dữ liệu ra một file và nạp lại từ file đó. [ASSUMPTION: Hannah muốn có tính năng này]
 
-- Nhắc theo tuần và theo tháng đặt qua Lịch của iPhone.
-- Nhắc về budget hiện ngay trong app khi Hannah ghi khoản chi.
-
-Để sau:
+**Để sau**
 
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
-Không làm:
+**Không làm**
 
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
+- Kết nối ngân hàng, tư vấn y tế. [ASSUMPTION]
 
 ## Invariants
-<!-- open -->
-- **INV-1 — Dữ liệu ở trên máy:** The dailynote app shall store every task, goal, body measurement, expense and budget only on Hannah's iPhone.
+
+- **INV-1 — Dữ liệu ở trên máy:** The dailynote app shall store Hannah's data only on Hannah's iPhone.
+- **INV-2 — Dùng được khi mất mạng:** IF the iPhone has no network connection, THEN the dailynote app shall save every new record. [ASSUMPTION]
+- **INV-3 — Cập nhật không mất dữ liệu:** IF a new app version changes the data format, THEN the dailynote app shall keep every existing record. [ASSUMPTION]
+- **INV-4 — File xuất đầy đủ:** The dailynote app shall include every stored record in the export file. [ASSUMPTION]
+
+File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn nơi giữ file.
 
 ## Shared nouns and seams
-<!-- open -->
+
+| Tên | Là gì | Trạng thái |
+|---|---|---|
+| Task | Một việc cần làm trong một ngày, có tag, có thể thuộc một goal [ASSUMPTION: mỗi task thuộc tối đa một goal] | Chưa xong, đã xong |
+| Subtask | Một bước nhỏ trong một task | Chưa xong, đã xong |
+| Goal | Điều muốn đạt trong một tuần hoặc một tháng, gồm nhiều task | Đang làm, đã đạt |
+| Tag | Nhãn đơn giản gắn vào task và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
+| Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
+| Budget | Số tiền tối đa muốn chi trong một tháng [ASSUMPTION: một budget chung cho cả tháng] | Trong mức, gần chạm, vượt |
+| Số đo | Cân nặng và số đo cơ thể tại một ngày | |
+
+**Cách tính tiến độ goal:** số task đã xong chia cho tổng số task của goal. Goal có 10 task, xong 5 task thì tiến độ là 50%. Subtask không tính riêng vào tiến độ. [ASSUMPTION: task có subtask được tính là xong khi mọi subtask đã xong]
+
+**Điểm chạm bên ngoài:** Lịch của iPhone. dailynote tạo lịch nhắc lặp lại, Hannah thêm vào Lịch một lần. Lịch nhắc không chứa số cân, số đo hay số tiền.
 
 ## Journeys
-<!-- open -->
+
+- **UJ-1 — Một ngày:** Hannah mở app, xem các task hôm nay (E01), đánh dấu task đã xong và thấy tiến độ goal tăng (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
+- **UJ-2 — Một tuần:** Hannah đặt goal tuần và chia thành task (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước (E03).
+- **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và đặt goal tháng (E01).
+
+[ASSUMPTION: ba luồng trên do John dựng từ lời kể của Hannah]
 
 ## Capabilities Matrix
-<!-- open -->
+
+| ID | Khả năng | Epic | OKR |
+|---|---|---|---|
+| CAP-1 | **Task và subtask** | E01 | OKR-1 |
+| CAP-2 | **Goal tuần và tháng** | E01 | OKR-2 |
+| CAP-3 | **Tag dùng chung** | E01, E02 | OKR-1 |
+| CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
+| CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
+| CAP-6 | **Cân nặng và số đo** | E03 | OKR-4 |
+| CAP-7 | **Lịch nhắc** | E02, E03 | OKR-3, OKR-4 |
+| CAP-8 | **Xuất và nạp dữ liệu** | E01, E02, E03 | OKR-1 |
 
 ## Epic map
-<!-- open -->
-[ASSUMPTION: cách chia tạm, chờ Hannah xác nhận]
 
-### E01: Việc hằng ngày
-Ghi việc mỗi ngày kèm tag, đánh dấu khi xong, lên plan và đặt goal cho tuần và tháng.
+[ASSUMPTION: làm E01 trước, vì tag và cách lưu dữ liệu ở đây được hai phần kia dùng lại]
+
+### E01: Task và goal
+
+- Sở hữu CAP-1, CAP-2, CAP-3, CAP-8.
+- Hannah mở app từ màn hình chính, ghi task mỗi ngày, đặt goal tuần và tháng.
+- Kiểm tra được: goal có 10 task, đánh dấu xong 5 task thì hiện 50%.
+- Tác động OKR-1, OKR-2. Không cần epic nào khác.
 
 ### E02: Chi tiêu và budget
-Ghi chi tiêu mỗi ngày kèm tag, cài budget, nhận nhắc về chi tiêu và budget.
+
+- Sở hữu CAP-4, CAP-5, và lịch nhắc cài budget của CAP-7.
+- Hannah ghi khoản chi, biết còn bao nhiêu trong budget tháng.
+- Kiểm tra được: ghi một khoản chi làm vượt budget thì app báo ngay.
+- Tác động OKR-1, OKR-3. Cần tag và cách lưu dữ liệu từ E01.
 
 ### E03: Cân nặng và số đo
-Ghi cân nặng và số đo, nhận nhắc cập nhật mỗi tuần.
+
+- Sở hữu CAP-6, và lịch nhắc hằng tuần của CAP-7.
+- Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
+- Kiểm tra được: ghi hai tuần liên tiếp thì thấy chênh lệch.
+- Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 ## Deferred decisions and risks
-<!-- open -->
+
+| ID | Câu hỏi | Ai quyết định | Cần trước khi |
+|---|---|---|---|
+| OQ-1 | **Các số đo cần ghi:** ngoài cân nặng còn đo gì, ví dụ eo, hông, ngực | Hannah | Bắt đầu E03 |
+| OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
+| OQ-3 | **Task chưa xong:** tự chuyển sang hôm sau hay ở lại ngày cũ | Hannah | Bắt đầu E01 |
+| OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
+
 Rủi ro:
 
-- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy, xóa app hoặc xóa dữ liệu trình duyệt là mất hết. Đề xuất: cho xuất ra một file để Hannah tự giữ. [ASSUMPTION: Hannah muốn có tính năng này]
+- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy, xóa app hoặc xóa dữ liệu trình duyệt là mất hết. Cách giảm: xuất dữ liệu ra file (CAP-8).
+- **Bỏ dở:** Hannah chưa có thói quen ghi chép. Cách giảm: làm E01 trước và dùng thử thật rồi mới làm tiếp.
 
 Nguồn về các cách đưa app lên iPhone: [Expo, so sánh miễn phí và trả phí](https://expo.dev/blog/apple-developer-program-explained-free-vs-paid), [Apple, các loại tài khoản](https://developer.apple.com/support/compare-memberships).
