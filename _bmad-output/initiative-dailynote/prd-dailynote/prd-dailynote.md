@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.6
+version: 1.6.7
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -34,7 +34,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
-- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Tổng quan đơn giản, nền trắng, một thẻ lớn ombre xanh trời sang bạc hà cho kế hoạch hôm nay. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, Chi tiêu vàng bơ, Sức khỏe bạc hà, cam đào cho cảnh báo và tag thứ tư]
+- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Phần đầu Tổng quan có nền ombre xanh trời sang xanh lá, tan dần thành trắng, với hình mặt trời mọc và số việc hôm nay. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, Chi tiêu cam mơ sang kem, Sức khỏe xanh trời sang bạc hà, bữa ăn xanh lá nhạt, cam đào cho cảnh báo và tag thứ tư]
 - **Lịch:** nền trắng ở cả ba kiểu xem Ngày, Tuần, Tháng.
 - **Thanh dưới cùng:** Tổng quan, Kế hoạch, Chi tiêu, Sức khỏe, Cài đặt. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
 - **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
@@ -58,7 +58,8 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
-- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu bằng một biểu đồ đường xem theo tuần hoặc tháng, phần trăm chi theo tag, cân nặng đang tăng, giữ hay giảm, và số buổi tập trong tuần. Bấm vào phần nào thì mở phần đó.
+- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu bằng một biểu đồ đường xem theo tuần hoặc tháng, phần trăm chi theo tag, và cân nặng đang tăng, giữ hay giảm. Bấm vào phần nào thì mở phần đó.
+- Tổng quan có các câu hỏi gợi ý để ghi nhanh: "Hôm nay bạn đã chi gì?", "Bạn đã ăn gì hôm nay?" và câu về cân nặng như "Bạn đã giảm 2 kg".
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
@@ -195,6 +196,7 @@ Saved for this epic:
 - Từ hôm nay trở đi, nét đứt là số dự kiến tới cuối tuần hoặc cuối tháng, ghi rõ là "Dự kiến". Nếu số dự kiến cuối tháng cao hơn budget thì app ghi "có thể vượt budget".
 - [ASSUMPTION: dự kiến tính theo mức chi trung bình mỗi ngày của 14 ngày gần nhất. Mảng màu nhạt là khoảng dao động, lấy theo tuần chi ít hơn và tuần chi nhiều hơn trong 14 ngày đó, nới thêm 10% mỗi phía. Chưa đủ 14 ngày ghi thì chưa hiện dự kiến]
 - Biểu đồ có trục số, lưới mờ, nét thẳng mảnh và một chấm ở hôm nay, dùng màu của phần đó. Biểu đồ cân nặng dùng cùng kiểu, nét đứt là mức mong muốn.
+- Câu hỏi "Hôm nay bạn đã chi gì?" ở Tổng quan có các nút gợi ý. Chạm một nút thì mở bảng ghi khoản chi đã điền sẵn tên và tag, chỉ còn nhập số tiền. [ASSUMPTION: ba nút là ba khoản hay ghi nhất, chưa đủ thì dùng Ăn trưa, Cà phê, Đi chợ. Nút cuối là Khác]
 - [ASSUMPTION: khoản chi mặc định ghi vào hôm nay, và chọn được ngày khác khi ghi bù]
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
@@ -234,6 +236,8 @@ Saved for this epic:
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
 - Tổng quan cho biết cân nặng đang tăng, đang giữ hay đang giảm, tính từ các lần cân đã ghi. Mới cân một lần thì ghi "Chưa rõ" và nhắc cân thêm một lần nữa.
 - [ASSUMPTION: so lần cân mới nhất với lần cân gần mốc 4 tuần trước nhất, chưa đủ 4 tuần thì so với lần đầu. Lệch dưới 0,5 kg là đang giữ]
+- Câu hỏi "Bạn đã ăn gì hôm nay?" ở Tổng quan có ba nút Rau, Đạm, Ngọt hoặc chiên. Chạm là lưu. [ASSUMPTION: app chọn bữa sáng, trưa hoặc tối theo giờ hiện tại]
+- Thẻ cân nặng ở Tổng quan ghi số kg đã giảm hoặc tăng so với lúc bắt đầu, ví dụ "Bạn đã giảm 2 kg", kèm nút ghi cân nặng. Chưa chọn mục tiêu thì thẻ hỏi muốn giảm, giữ hay tăng cân.
 - Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
 - [ASSUMPTION: mục "Đổi mục tiêu" cũng là chỗ sửa mức mong muốn. Đổi sang mục tiêu khác thì mức bắt đầu tính lại từ cân nặng hiện tại, các số đã ghi vẫn giữ nguyên]
 - [ASSUMPTION: giảm cân đạt khi cân nặng bằng hoặc thấp hơn mức mong muốn, tăng cân đạt khi bằng hoặc cao hơn]
