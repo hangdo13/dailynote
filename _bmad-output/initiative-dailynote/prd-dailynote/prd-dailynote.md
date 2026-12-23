@@ -21,6 +21,7 @@ Lời của Hannah: "Tạo 1 mobile app cho cá nhân, dùng để lưu lại c�
 - **Người dùng:** chỉ một mình Hannah, trên iPhone. App không dành cho người khác.
 - **Vấn đề:** hiện việc cần làm, cân nặng, số đo và chi tiêu chưa được ghi ở đâu, nên app bắt đầu từ thói quen mới, không có dữ liệu cũ để chuyển sang.
 - **Sản phẩm mới:** repo chưa có code.
+- **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 
 ## OKRs
 <!-- open -->
@@ -36,6 +37,15 @@ Trong phạm vi:
 - Lưu các khoản chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Nhắc về việc chi tiêu. [ASSUMPTION: nhắc khi chi gần chạm hoặc vượt budget]
 - Nhắc cài budget. [ASSUMPTION: mỗi tháng một lần]
+
+Cách nhắc:
+
+- Nhắc theo tuần và theo tháng đặt qua Lịch của iPhone.
+- Nhắc về budget hiện ngay trong app khi Hannah ghi khoản chi.
+
+Để sau:
+
+- App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
 Không làm:
 
@@ -70,12 +80,8 @@ Ghi cân nặng và số đo, nhận nhắc cập nhật mỗi tuần.
 
 ## Deferred decisions and risks
 <!-- open -->
-| Câu hỏi | Ai quyết định | Cần trước khi |
-|---|---|---|
-| **OQ-1 — Cách đưa app lên iPhone:** web app trên màn hình chính (miễn phí, nhắc theo lịch qua Lịch của iPhone) hay app iPhone thật (Apple Developer Program, 99 USD mỗi năm, có thông báo riêng) | Hannah | Bắt đầu code |
-
 Rủi ro:
 
-- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy hoặc xóa app là mất hết. Đề xuất: cho xuất ra một file để Hannah tự giữ. [ASSUMPTION: Hannah muốn có tính năng này]
+- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy, xóa app hoặc xóa dữ liệu trình duyệt là mất hết. Đề xuất: cho xuất ra một file để Hannah tự giữ. [ASSUMPTION: Hannah muốn có tính năng này]
 
-Nguồn cho OQ-1: [Expo, so sánh miễn phí và trả phí](https://expo.dev/blog/apple-developer-program-explained-free-vs-paid), [Apple, các loại tài khoản](https://developer.apple.com/support/compare-memberships).
+Nguồn về các cách đưa app lên iPhone: [Expo, so sánh miễn phí và trả phí](https://expo.dev/blog/apple-developer-program-explained-free-vs-paid), [Apple, các loại tài khoản](https://developer.apple.com/support/compare-memberships).
