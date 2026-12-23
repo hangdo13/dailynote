@@ -33,6 +33,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
+- **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
 - **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag và cảnh báo.
 - **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
@@ -55,6 +56,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
+- Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu tháng này và cân nặng so với mức mong muốn. Bấm vào phần nào thì mở phần đó.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
 - Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
@@ -114,7 +116,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ## Journeys
 
-- **UJ-1 — Một ngày:** Hannah mở app, xem kế hoạch hôm nay và ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
+- **UJ-1 — Một ngày:** Hannah mở app, xem Tổng quan rồi ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
 - **UJ-2 — Một tuần:** Hannah xem lịch tuần và ghi việc cho các ngày tới (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
 - **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và xem lịch tháng để ghi việc (E01).
 
@@ -132,6 +134,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-6 | **Cân nặng, số đo và mức mong muốn** | E03 | OKR-4 |
 | CAP-7 | **Lịch nhắc** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-8 | **Xuất và nạp dữ liệu** | E01, E02, E03 | OKR-1 |
+| CAP-9 | **Màn hình Tổng quan** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 
 ## Epic map
 
@@ -139,13 +142,15 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, tag kế hoạch của CAP-3, CAP-8, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
-- Hannah mở app từ màn hình chính, thấy ngay lịch và kế hoạch hôm nay, rồi ghi thêm việc.
+- Sở hữu CAP-1, CAP-2, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
+- Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay ở Tổng quan, mở lịch khi cần, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Tác động OKR-1. Không cần epic nào khác.
 
 Saved for this epic:
 
+- [ASSUMPTION: Tổng quan hiện tối đa ba việc hôm nay, và nút thêm ở đó cho chọn ghi việc, khoản chi hoặc cân nặng]
+- [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website".
 - [ASSUMPTION: tag mới gồm tên và một màu chọn từ bảng màu của app]
@@ -157,7 +162,7 @@ Saved for this epic:
 
 ### E02: Chi tiêu
 
-- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, và lịch nhắc cài budget của CAP-7.
+- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
@@ -171,7 +176,7 @@ Saved for this epic:
 
 ### E03: Sức khỏe
 
-- Sở hữu CAP-6, và lịch nhắc hằng tuần của CAP-7.
+- Sở hữu CAP-6, phần sức khỏe của CAP-9, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
