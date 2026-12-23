@@ -54,11 +54,12 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
+- Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Một việc có thể có nhiều ý nhỏ bên trong.
-- Ghi kế hoạch cho tuần và tháng. [ASSUMPTION: cùng một kiểu ghi như kế hoạch ngày]
+- Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
 - Việc lặp lại, ví dụ mỗi thứ Hai, để không phải nhập lại. [ASSUMPTION]
 - Sửa và xóa mọi thứ đã ghi. [ASSUMPTION]
-- Gắn tag đơn giản cho việc và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
+- Gắn tag cho việc và khoản chi. Tag có sẵn: Bản thân, Gia đình, Nhà cửa, Học tập, Công việc. [ASSUMPTION: tag Công việc do John và Sally thêm]
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
@@ -94,9 +95,9 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 | Tên | Là gì | Trạng thái |
 |---|---|---|
-| Việc | Một dòng kế hoạch cho một ngày, tuần hoặc tháng, có tag | Không có |
+| Việc | Một dòng kế hoạch thuộc một ngày, có tag | Không có |
 | Ý nhỏ | Một bước nhỏ bên trong một việc | Không có |
-| Tag | Nhãn đơn giản gắn vào việc và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
+| Tag | Nhãn gắn vào việc và khoản chi, mỗi tag có một màu cố định [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
@@ -108,8 +109,8 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 ## Journeys
 
 - **UJ-1 — Một ngày:** Hannah mở app, xem kế hoạch hôm nay và ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
-- **UJ-2 — Một tuần:** Hannah ghi kế hoạch tuần (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
-- **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và ghi kế hoạch tháng (E01).
+- **UJ-2 — Một tuần:** Hannah xem lịch tuần và ghi việc cho các ngày tới (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
+- **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và xem lịch tháng để ghi việc (E01).
 
 [ASSUMPTION: ba luồng trên do John dựng từ lời kể của Hannah]
 
@@ -118,8 +119,8 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | ID | Khả năng | Epic | OKR |
 |---|---|---|---|
 | CAP-1 | **Việc và ý nhỏ** | E01 | OKR-1 |
-| CAP-2 | **Kế hoạch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
-| CAP-3 | **Tag dùng chung** | E01, E02 | OKR-1 |
+| CAP-2 | **Lịch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
+| CAP-3 | **Tag có màu, dùng chung** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
 | CAP-6 | **Cân nặng, số đo và mức mong muốn** | E03 | OKR-4 |
@@ -133,7 +134,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 ### E01: Kế hoạch
 
 - Sở hữu CAP-1, CAP-2, CAP-3, CAP-8, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
-- Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay và ghi thêm việc.
+- Hannah mở app từ màn hình chính, thấy ngay lịch và kế hoạch hôm nay, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Tác động OKR-1. Không cần epic nào khác.
 
@@ -202,6 +203,8 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 |---|---|---|---|
 | OQ-8 | **Thử trên iPhone thật:** thêm lịch nhắc vào Lịch từ web app, và dữ liệu có được giữ lâu dài không. Chưa kiểm chứng | Winston (kiến trúc) | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
+
+Thiết kế màn hình: [bản thiết kế dailynote](https://claude.ai/artifact/JxLSRXc3KHD3pBN2fBjdMD).
 
 Rủi ro:
 
