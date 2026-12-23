@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.1
+version: 1.6.2
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -34,7 +34,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
-- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, cảnh báo và các card ở Tổng quan. Tổng quan đơn giản, nền trắng, một thẻ ombre lớn cho kế hoạch hôm nay (vàng bơ sang cam đào, nhạt dần về trắng), các thẻ nhỏ rất nhạt màu hoặc xám nhạt.
+- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Tổng quan đơn giản, nền trắng, một thẻ lớn ombre xanh trời sang bạc hà cho kế hoạch hôm nay. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, Chi tiêu vàng bơ, Sức khỏe bạc hà, cam đào cho cảnh báo và tag thứ tư]
 - **Thanh dưới cùng:** Tổng quan, Kế hoạch, Chi tiêu, Sức khỏe, Cài đặt. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
 - **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
