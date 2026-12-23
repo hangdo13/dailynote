@@ -64,10 +64,14 @@ WHO khuyên người lớn 18 đến 64 tuổi vận động vừa 150 đến 30
 - Ảnh tiến trình: có ích để tự so sánh, nhưng tốn bộ nhớ và làm file dự phòng nặng.
 - Ghi nước uống: dễ làm, nhưng lần tìm này chưa tìm bằng chứng riêng cho nó.
 
-## Open questions
+## Bổ sung: calo, đạm và bài viết
 
-- Hannah muốn thêm cả bốn tính năng hay chỉ một phần?
-- Phần Kế hoạch không có trạng thái xong. Ghi buổi tập trong Sức khỏe là ghi việc đã làm, vậy có chấp nhận được không?
+Hannah đã chọn thêm cả bốn tính năng, và muốn có thêm calo, nguồn đạm và bài viết về thói quen ăn uống.
+
+- **Calo và đạm trên 100 g** lấy từ [Bệnh viện Tâm Anh](https://tamanhhospital.vn/thuc-pham-giau-dam/). Trang chỉ dẫn nguồn USDA cho ức gà và không ghi món sống hay chín.
+- **Món Việt:** [phở bò 350 đến 400 kcal](https://vov.vn/doi-song/mot-bat-pho-bo-co-bao-nhieu-calo-an-the-nao-cho-lanh-manh-post1359828.vov) theo chuyên gia Viện Dinh dưỡng Quốc gia. Các số còn lại từ Nhà thuốc Long Châu: [các món bún](https://nhathuoclongchau.com.vn/bai-viet/cac-loai-bun-bao-nhieu-calo-nhung-dieu-can-luu-y-khi-an-bun.html), [cơm tấm](https://nhathuoclongchau.com.vn/bai-viet/com-tam-bao-nhieu-calo-giam-can-an-com-tam-duoc-khong-68068.html), [bánh mì thịt](https://nhathuoclongchau.com.vn/bai-viet/1-o-banh-mi-thit-bao-nhieu-calo.html), [cơm trắng](https://nhathuoclongchau.com.vn/bai-viet/mot-bat-com-bao-nhieu-calo-cach-an-com-khong-beo-69048.html). Trang này không nêu nghiên cứu gốc, và bài bánh mì, bài cơm trắng có chỗ ghi số khác nhau.
+- **Chưa tìm được** lượng đạm của các món Việt nấu sẵn.
+- **Mức đạm tham khảo** 0,75 g mỗi kg mỗi ngày theo [Vinmec](https://www.vinmec.com/vie/bai-viet/luong-protein-can-cho-co-bao-nhieu-la-du-vi). Trang không có mức riêng cho người tập nhiều.
 
 ## Cách làm và nguồn
 
