@@ -33,7 +33,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
-- **Kế hoạch và Sức khỏe tách riêng:** Kế hoạch dành cho mục tiêu trong đời. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe, có cách theo dõi riêng.
+- **Kế hoạch và Sức khỏe tách riêng:** Kế hoạch chủ yếu để lưu task, việc cần làm mỗi ngày trong đời sống. Goal tuần và tháng là phần phụ, giúp nhóm các task lại. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe, có cách theo dõi riêng.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
@@ -56,7 +56,7 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 **Làm bây giờ**
 
 - Ghi task mỗi ngày, đánh dấu khi xong. Một task có thể có nhiều subtask.
-- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong. Goal tuần có thể thuộc một goal tháng, không bắt buộc. [ASSUMPTION]
+- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong.
 - Task lặp lại, ví dụ 3 lần mỗi tuần thì tính là 3 task. [ASSUMPTION]
 - Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
@@ -70,6 +70,7 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 
 **Để sau**
 
+- Goal dài hơn một tháng, khi Hannah thấy goal tháng không đủ.
 - Thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
@@ -95,7 +96,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 |---|---|---|
 | Task | Một việc cần làm trong một ngày, có tag, có thể thuộc một goal [ASSUMPTION: mỗi task thuộc tối đa một goal] | Chưa xong, đã xong |
 | Subtask | Một bước nhỏ trong một task | Chưa xong, đã xong |
-| Goal | Mục tiêu trong đời của Hannah, đặt cho một tuần hoặc một tháng, gồm nhiều task. Không dùng cho cân nặng và số đo | Đang làm, đã đạt |
+| Goal | Điều Hannah muốn đạt trong một tuần hoặc một tháng, gồm nhiều task. Task không bắt buộc phải thuộc goal. Không dùng cho cân nặng và số đo | Đang làm, đã đạt |
 | Tag | Nhãn đơn giản gắn vào task và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
@@ -135,7 +136,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 ### E01: Kế hoạch
 
 - Sở hữu CAP-1, CAP-2, CAP-3, CAP-8.
-- Hannah mở app từ màn hình chính, ghi task mỗi ngày, đặt goal tuần và tháng.
+- Hannah mở app từ màn hình chính, thấy ngay task hôm nay và ghi thêm task. Khi cần thì đặt goal tuần và tháng.
 - Kiểm tra được: goal có 10 task, đánh dấu xong 5 task thì hiện 50%.
 - Tác động OKR-1, OKR-2. Không cần epic nào khác.
 
@@ -193,7 +194,6 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 |---|---|---|---|
 | OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
 | OQ-3 | **Task chưa xong:** tự chuyển sang hôm sau hay ở lại ngày cũ | Hannah | Bắt đầu E01 |
-| OQ-5 | **Goal dài hạn:** có cần goal dài hơn một tháng không, ví dụ một năm | Hannah | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
 Rủi ro:
