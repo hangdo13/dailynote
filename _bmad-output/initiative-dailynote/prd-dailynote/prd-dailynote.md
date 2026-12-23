@@ -140,6 +140,10 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 - Kiểm tra được: goal có 10 task, đánh dấu xong 5 task thì hiện 50%.
 - Tác động OKR-1, OKR-2. Không cần epic nào khác.
 
+Saved for this epic:
+
+- Task chưa xong khi hết ngày thì ở lại ngày cũ. Mỗi ngày bắt đầu với danh sách mới, muốn làm tiếp thì Hannah tự chuyển task sang ngày khác.
+
 ### E02: Chi tiêu
 
 - Sở hữu CAP-4, CAP-5, và lịch nhắc cài budget của CAP-7.
@@ -193,7 +197,6 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 | ID | Câu hỏi | Ai quyết định | Cần trước khi |
 |---|---|---|---|
 | OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
-| OQ-3 | **Task chưa xong:** tự chuyển sang hôm sau hay ở lại ngày cũ | Hannah | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
 Rủi ro:
