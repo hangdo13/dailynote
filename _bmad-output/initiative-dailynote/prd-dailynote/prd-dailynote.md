@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.8.2
+version: 1.8.3
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -36,7 +36,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
 - **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Phần đầu Tổng quan có nền xanh trời và xanh lá hòa vào nhau, tan dần thành trắng, không có vân hay hình vẽ. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, Chi tiêu cam mơ rất nhạt sang kem, Sức khỏe xanh trời sang bạc hà, bữa ăn xanh lá nhạt, cam đào cho cảnh báo và tag thứ tư]
 - **Lịch:** nền trắng ở cả ba kiểu xem Ngày, Tuần, Tháng.
-- **Thanh dưới cùng:** Tổng quan, Kế hoạch, Chi tiêu, Sức khỏe, Cài đặt. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
+- **Thanh dưới cùng:** Kế hoạch, Chi tiêu, Tổng quan, Sức khỏe, Cài đặt. Tổng quan ở giữa, biểu tượng nằm trên nền đen tròn. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
 - **Kế hoạch để lưu lại:** phần này ghi các việc dự định làm và các mục tiêu lớn, ví dụ "Đạt 7.0 IELTS". Việc không có xong hay chưa xong. Mục tiêu cân nặng và số đo vẫn chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
@@ -63,7 +63,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
   - **Mục tiêu:** các mục tiêu, ngày muốn đạt và số ngày còn lại.
   - **Chi tiêu:** số tiền đã chi và biểu đồ đường xem theo tuần hoặc tháng. Nút "Chi tiêu hôm nay" mở màn hình nhập chi tiêu.
   - **Cân nặng:** đã tăng hoặc giảm bao nhiêu kg, và đang tăng, giữ hay giảm.
-  - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn. Card này và card Cân nặng là hai ô vuông cạnh nhau.
+  - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn. Card này và card Cân nặng là hai ô vuông nền trắng cạnh nhau.
 - Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên và ngày muốn đạt, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
