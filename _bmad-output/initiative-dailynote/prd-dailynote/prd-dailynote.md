@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.8.5
+version: 1.8.7
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -35,7 +35,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
 - **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Phần đầu Tổng quan có nền xanh trời và xanh lá hòa vào nhau, tan dần thành trắng, không có vân hay hình vẽ. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, mục tiêu hồng đỏ nhạt, Chi tiêu cam mơ rất nhạt sang kem, Sức khỏe xanh trời sang bạc hà, bữa ăn xanh lá nhạt, cam đào cho cảnh báo và tag thứ tư]
-- **Lịch:** nền trắng ở cả ba kiểu xem Ngày, Tuần, Tháng.
+- **Lịch:** nền trắng ở cả hai kiểu xem Ngày và Tháng.
 - **Thanh dưới cùng:** Kế hoạch, Chi tiêu, Tổng quan, Sức khỏe, Cài đặt. Tổng quan ở giữa, biểu tượng nằm trên nền đen tròn. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
 - **Kế hoạch để lưu lại:** phần này ghi các việc dự định làm và các mục tiêu lớn, ví dụ "Đạt 7.0 IELTS". Việc không có xong hay chưa xong. Mục tiêu cân nặng và số đo vẫn chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
@@ -67,7 +67,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên và ngày muốn đạt, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
-- Xem kế hoạch theo ngày, tuần và tháng. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tuần và tháng chỉ là cách xem]
+- Xem kế hoạch theo ngày và theo tháng, không có kiểu xem theo tuần. [ASSUMPTION: mỗi việc luôn thuộc một ngày, tháng chỉ là cách xem]
 - Kiểu xem Ngày có dải bảy ngày trong tuần và khung giờ, mỗi việc nằm đúng giờ của nó.
 - Đặt giờ bắt đầu và kết thúc cho việc. [ASSUMPTION: không bắt buộc, việc không có giờ nằm riêng phía trên khung giờ]
 - Việc lặp lại, ví dụ mỗi thứ Hai, để không phải nhập lại. [ASSUMPTION]
@@ -139,7 +139,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 ## Journeys
 
 - **UJ-1 — Một ngày:** Hannah mở app, xem Tổng quan rồi ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
-- **UJ-2 — Một tuần:** Hannah xem lịch tuần và ghi việc cho các ngày tới, nhìn số ngày còn lại của mục tiêu ở Tổng quan (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
+- **UJ-2 — Một tuần:** Hannah mở lịch và ghi việc cho các ngày tới, nhìn số ngày còn lại của mục tiêu ở Tổng quan (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
 - **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và xem lịch tháng để ghi việc (E01).
 
 [ASSUMPTION: ba luồng trên do John dựng từ lời kể của Hannah]
@@ -149,7 +149,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | ID | Khả năng | Epic | OKR |
 |---|---|---|---|
 | CAP-1 | **Việc và mô tả** | E01 | OKR-1 |
-| CAP-2 | **Lịch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
+| CAP-2 | **Lịch ngày, tháng và việc lặp lại** | E01 | OKR-1 |
 | CAP-3 | **Tag có sẵn và tag tự tạo** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
@@ -183,7 +183,8 @@ Saved for this epic:
 - Nút dấu cộng trong Kế hoạch cho chọn Việc hoặc Mục tiêu.
 - [ASSUMPTION: mục tiêu cần cả tên và ngày muốn đạt, và ngày phải sau hôm nay. Thiếu phần nào thì app báo ngay dưới ô đó]
 - [ASSUMPTION: có thể có nhiều mục tiêu, mục tiêu có ngày gần nhất hiện trước. Bấm vào mục tiêu để sửa hoặc xóa]
-- [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tuần và Tháng của Kế hoạch, phía trên lịch]
+- [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tháng của Kế hoạch, phía trên lịch]
+- Có nhiều mục tiêu thì thanh mục tiêu trong Kế hoạch vẫn chỉ cao một hàng, vuốt trái để xem mục tiêu tiếp theo. [ASSUMPTION: xếp theo ngày muốn đạt gần nhất, có số thứ tự như 1/3 và thẻ kế tiếp ló ra ở mép phải]
 - [ASSUMPTION: đến ngày thì ghi "Hôm nay", sau đó ghi "Đã qua" mấy ngày. App không tự xóa mục tiêu. Card Mục tiêu có nút Thêm]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Tên việc là phần bắt buộc duy nhất. Bấm Lưu khi tên trống hoặc chỉ có dấu cách thì app không lưu, viền ô tên màu đỏ và ghi "Bạn chưa ghi tên việc." ngay dưới ô. Những phần đã điền vẫn giữ nguyên, gõ tên vào là hết báo lỗi.
