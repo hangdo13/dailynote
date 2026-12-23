@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.8.7
+version: 1.8.8
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -184,7 +184,7 @@ Saved for this epic:
 - [ASSUMPTION: mục tiêu cần cả tên và ngày muốn đạt, và ngày phải sau hôm nay. Thiếu phần nào thì app báo ngay dưới ô đó]
 - [ASSUMPTION: có thể có nhiều mục tiêu, mục tiêu có ngày gần nhất hiện trước. Bấm vào mục tiêu để sửa hoặc xóa]
 - [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tháng của Kế hoạch, phía trên lịch]
-- Có nhiều mục tiêu thì thanh mục tiêu trong Kế hoạch vẫn chỉ cao một hàng, vuốt trái để xem mục tiêu tiếp theo. [ASSUMPTION: xếp theo ngày muốn đạt gần nhất, có số thứ tự như 1/3 và thẻ kế tiếp ló ra ở mép phải]
+- Có nhiều mục tiêu thì thanh mục tiêu trong Kế hoạch vẫn là một khối đứng yên, mỗi lần hiện một mục tiêu. Vuốt trái hoặc phải để lật sang mục tiêu khác ngay trong khối đó. [ASSUMPTION: xếp theo ngày muốn đạt gần nhất, có dấu chấm trang ở dưới, chỉ có một mục tiêu thì không hiện chấm]
 - [ASSUMPTION: đến ngày thì ghi "Hôm nay", sau đó ghi "Đã qua" mấy ngày. App không tự xóa mục tiêu. Card Mục tiêu có nút Thêm]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Tên việc là phần bắt buộc duy nhất. Bấm Lưu khi tên trống hoặc chỉ có dấu cách thì app không lưu, viền ô tên màu đỏ và ghi "Bạn chưa ghi tên việc." ngay dưới ô. Những phần đã điền vẫn giữ nguyên, gõ tên vào là hết báo lỗi.
