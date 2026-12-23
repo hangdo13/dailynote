@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.2
+version: 1.6.3
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -172,9 +172,10 @@ Saved for this epic:
 - [ASSUMPTION: Tổng quan hiện số việc hôm nay, việc đầu tiên và dải giờ trong ngày, còn nút thêm ở đó cho chọn ghi việc, khoản chi hoặc cân nặng]
 - [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
-- Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website".
+- Tên việc là phần bắt buộc duy nhất. Bấm Lưu khi tên trống hoặc chỉ có dấu cách thì app không lưu, viền ô tên màu đỏ và ghi "Bạn chưa ghi tên việc." ngay dưới ô. Những phần đã điền vẫn giữ nguyên, gõ tên vào là hết báo lỗi.
+- Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website". Lưu tag xong thì quay lại việc đang ghi, tag mới được chọn sẵn.
 - [ASSUMPTION: tag mới gồm tên và một màu chọn từ bảng màu của app]
-- [ASSUMPTION: không tạo được hai tag trùng tên trong cùng một phần]
+- [ASSUMPTION: không lưu được tag trống tên, hoặc hai tag trùng tên trong cùng một phần]
 - [ASSUMPTION: đổi được tên và màu của tag, các việc cũ cập nhật theo]
 - [ASSUMPTION: xóa tag thì các việc cũ vẫn còn, chỉ mất tag đó]
 - [ASSUMPTION: chỉ nhập giờ bắt đầu thì việc dài 1 tiếng]
