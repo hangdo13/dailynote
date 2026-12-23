@@ -65,8 +65,9 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Chọn mục tiêu cân nặng: giảm cân, giữ cân hoặc tăng cân. Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
 - Đặt ngày muốn đạt, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
+- Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
-- Xuất dữ liệu ra một file và nạp lại từ file đó. [ASSUMPTION: Hannah muốn có tính năng này]
+- Xuất dữ liệu ra một file và nạp lại từ file đó.
 
 **Để sau**
 
@@ -122,7 +123,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
 | CAP-6 | **Cân nặng, số đo và mức mong muốn** | E03 | OKR-4 |
-| CAP-7 | **Lịch nhắc** | E02, E03 | OKR-3, OKR-4 |
+| CAP-7 | **Lịch nhắc** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-8 | **Xuất và nạp dữ liệu** | E01, E02, E03 | OKR-1 |
 
 ## Epic map
@@ -131,7 +132,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, CAP-3, CAP-8.
+- Sở hữu CAP-1, CAP-2, CAP-3, CAP-8, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
 - Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay và ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Tác động OKR-1. Không cần epic nào khác.
@@ -151,7 +152,7 @@ Saved for this epic:
 
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
-- [ASSUMPTION: app báo "gần chạm" khi chi đến 80% budget, chờ Hannah chốt ở OQ-2]
+- App báo "gần chạm" khi chi đến 80% budget.
 
 ### E03: Sức khỏe
 
@@ -199,15 +200,12 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 
 | ID | Câu hỏi | Ai quyết định | Cần trước khi |
 |---|---|---|---|
-| OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
-| OQ-6 | **Nhắc ghi mỗi ngày:** có cần lịch nhắc ghi chi tiêu và kế hoạch mỗi tối không | Hannah | Bắt đầu E01 |
-| OQ-7 | **Nhắc xuất file:** có cần lịch nhắc xuất dữ liệu mỗi tháng không | Hannah | Bắt đầu E01 |
 | OQ-8 | **Thử trên iPhone thật:** thêm lịch nhắc vào Lịch từ web app, và dữ liệu có được giữ lâu dài không. Chưa kiểm chứng | Winston (kiến trúc) | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
 Rủi ro:
 
-- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy, xóa app hoặc xóa dữ liệu trình duyệt là mất hết. Cách giảm: xuất dữ liệu ra file (CAP-8).
-- **Bỏ dở:** Hannah chưa có thói quen ghi chép. Cách giảm: làm E01 trước và dùng thử thật rồi mới làm tiếp.
+- **Mất dữ liệu:** dữ liệu chỉ ở trên máy, nên mất máy, xóa app hoặc xóa dữ liệu trình duyệt là mất hết. Cách giảm: xuất dữ liệu ra file (CAP-8) và nhắc xuất mỗi tháng (CAP-7).
+- **Bỏ dở:** Hannah chưa có thói quen ghi chép. Cách giảm: nhắc ghi mỗi tối (CAP-7), làm E01 trước và dùng thử thật rồi mới làm tiếp.
 
 Nguồn về các cách đưa app lên iPhone: [Expo, so sánh miễn phí và trả phí](https://expo.dev/blog/apple-developer-program-explained-free-vs-paid), [Apple, các loại tài khoản](https://developer.apple.com/support/compare-memberships).
