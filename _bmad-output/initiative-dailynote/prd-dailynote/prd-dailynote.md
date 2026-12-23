@@ -48,7 +48,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 | OKR-3 | **Giữ budget:** số tháng không vượt budget, trong 3 tháng đầu | Chưa có | 1 | 2 | 3 | Chi tiêu so với mọi budget đã cài trong app, xem cuối mỗi tháng | E02 |
 | OKR-4 | **Theo dõi sức khỏe:** số tuần có cập nhật cân nặng hoặc số đo, trong 8 tuần đầu | 0 | 4 | 6 | 8 | Đếm từ dữ liệu trong app, xem sau 8 tuần | E03 |
 
-Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi cho có, nên xem kèm việc Hannah có mở lại kế hoạch cũ để dùng không.
+Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi cho có, nên sau 30 ngày Hannah tự trả lời thêm: app có giúp ích thật không.
 
 ## Scope and non-goals
 
@@ -57,6 +57,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Ghi các việc dự định làm mỗi ngày. Một việc có thể có nhiều ý nhỏ bên trong.
 - Ghi kế hoạch cho tuần và tháng. [ASSUMPTION: cùng một kiểu ghi như kế hoạch ngày]
 - Việc lặp lại, ví dụ mỗi thứ Hai, để không phải nhập lại. [ASSUMPTION]
+- Sửa và xóa mọi thứ đã ghi. [ASSUMPTION]
 - Gắn tag đơn giản cho việc và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
@@ -81,12 +82,12 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 ## Invariants
 
-- **INV-1 — Dữ liệu ở trên máy:** The dailynote app shall store Hannah's data only on Hannah's iPhone.
-- **INV-2 — Dùng được khi mất mạng:** IF the iPhone has no network connection, THEN the dailynote app shall save every new record. [ASSUMPTION]
+- **INV-1 — Dữ liệu ở trên máy:** The dailynote app shall not send Hannah's data to any server.
+- **INV-2 — Dùng được khi mất mạng:** IF the iPhone has no network connection, THEN the dailynote app shall open, show existing records and save new records. [ASSUMPTION]
 - **INV-3 — Cập nhật không mất dữ liệu:** IF a new app version changes the data format, THEN the dailynote app shall keep every existing record. [ASSUMPTION]
 - **INV-4 — File xuất đầy đủ:** The dailynote app shall include every stored record in the export file. [ASSUMPTION]
 
-File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn nơi giữ file.
+Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn nơi giữ file.
 
 ## Shared nouns and seams
 
@@ -116,7 +117,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 | ID | Khả năng | Epic | OKR |
 |---|---|---|---|
 | CAP-1 | **Việc và ý nhỏ** | E01 | OKR-1 |
-| CAP-2 | **Kế hoạch ngày, tuần, tháng** | E01 | OKR-1 |
+| CAP-2 | **Kế hoạch ngày, tuần, tháng và việc lặp lại** | E01 | OKR-1 |
 | CAP-3 | **Tag dùng chung** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
@@ -146,18 +147,25 @@ Saved for this epic:
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Tác động OKR-1, OKR-3. Cần tag và cách lưu dữ liệu từ E01.
 
+Saved for this epic:
+
+- [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
+- [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
+- [ASSUMPTION: app báo "gần chạm" khi chi đến 80% budget, chờ Hannah chốt ở OQ-2]
+
 ### E03: Sức khỏe
 
 - Sở hữu CAP-6, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
-- Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mục tiêu tiếp theo.
+- Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 Saved for this epic:
 
 - Khi bắt đầu, nhập cân nặng bắt đầu và số đo bắt đầu.
 - Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn.
-- Khi đạt được mức đó, app mới hiển thị chỗ nhập mục tiêu tiếp theo.
+- Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
+- [ASSUMPTION: app báo khi mức mong muốn ngược với mục tiêu, ví dụ chọn giảm cân nhưng nhập số cao hơn cân nặng hiện tại]
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
 - Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
 - Cho phép chọn mục tiêu giữ cân, tăng cân, giảm cân.
@@ -192,6 +200,9 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 | ID | Câu hỏi | Ai quyết định | Cần trước khi |
 |---|---|---|---|
 | OQ-2 | **Mức báo budget:** báo khi chi đến bao nhiêu % | Hannah | Bắt đầu E02 |
+| OQ-6 | **Nhắc ghi mỗi ngày:** có cần lịch nhắc ghi chi tiêu và kế hoạch mỗi tối không | Hannah | Bắt đầu E01 |
+| OQ-7 | **Nhắc xuất file:** có cần lịch nhắc xuất dữ liệu mỗi tháng không | Hannah | Bắt đầu E01 |
+| OQ-8 | **Thử trên iPhone thật:** thêm lịch nhắc vào Lịch từ web app, và dữ liệu có được giữ lâu dài không. Chưa kiểm chứng | Winston (kiến trúc) | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
 Rủi ro:
