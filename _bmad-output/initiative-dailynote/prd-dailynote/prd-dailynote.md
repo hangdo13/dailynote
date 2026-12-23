@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.9.0
+version: 1.10.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -76,7 +76,8 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Gắn tag cho việc trong Kế hoạch: Công việc, Giải trí, Làm đẹp, Cá nhân.
 - Gắn tag cho khoản chi trong Chi tiêu: Bản thân, Gia đình, Nhà cửa, Học tập.
 - Tự tạo tag riêng, ngoài các tag có sẵn. App gợi ý ví dụ khi tạo, như tag theo tên dự án: "Dự án website". [ASSUMPTION: tạo được ở cả Kế hoạch và Chi tiêu, tag tạo ở phần nào chỉ dùng cho phần đó]
-- Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
+- Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu, kèm donut chart chi theo tag trong tháng.
+- Xem tổng tài sản trên một card ở đầu phần Chi tiêu, và tự cập nhật số này.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
 - Chọn mục tiêu cân nặng ở bước đầu tiên của Sức khỏe: giảm cân, giữ cân hoặc tăng cân. Đổi lại sau trong mục "Đổi mục tiêu". Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
@@ -93,7 +94,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Để sau**
 
-- Thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
+- Ghi thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
 **Không làm**
@@ -124,6 +125,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, tên các mục tiêu, và các tag người dùng tự tạo | |
 | Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, và các tag người dùng tự tạo | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag chi tiêu [ASSUMPTION: tính bằng VND] | |
+| Tổng tài sản | Số tiền Hannah đang có, gồm tiền mặt, tài khoản, tiết kiệm, do Hannah tự nhập, kèm ngày cập nhật | Chưa nhập, đã nhập |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag chi tiêu | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
 | Mục tiêu cân nặng | Hướng Hannah chọn cho cân nặng | Giảm cân, giữ cân, tăng cân |
@@ -205,6 +207,7 @@ Saved for this epic:
 - Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, phần budget của CAP-13, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
+- Kiểm tra được: tổng tài sản là 48.500.000 đ, ghi khoản chi 500.000 đ hôm nay thì card hiện 48.000.000 đ.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
 
 Saved for this epic:
@@ -217,6 +220,9 @@ Saved for this epic:
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
 - App báo "gần chạm" khi chi đến 80% budget.
+- Donut chart chia tổng đã chi trong tháng theo tag, dùng đúng màu của tag. Ở giữa ghi tổng đã chi, bên cạnh ghi tên tag, số tiền và phần trăm. [ASSUMPTION: chạm một đoạn hoặc một tag thì ở giữa hiện số của tag đó, chạm lại thì về tổng. Phần budget còn lại ghi bằng chữ dưới biểu đồ]
+- Card Tổng tài sản ghi số tiền, ngày cập nhật và nút "Cập nhật". Chưa nhập thì ghi "Chưa nhập" và nút "Nhập".
+- [ASSUMPTION: tổng tài sản là một con số do Hannah tự nhập. Khoản chi ghi sau đó tự trừ vào, trừ khoản có ngày chi trước ngày cập nhật vì số đã nhập tính rồi. App chưa có phần ghi thu nhập, nên khi có thêm tiền thì Hannah tự cập nhật]
 
 ### E03: Sức khỏe
 
