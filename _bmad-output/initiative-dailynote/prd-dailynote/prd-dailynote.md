@@ -2,7 +2,7 @@
 title: "dailynote"
 template: prd
 version: 1.5.0
-status: draft
+status: final
 created: "2026-12-23"
 updated: "2026-12-23"
 sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
@@ -10,7 +10,7 @@ sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
 
 # dailynote
 
-Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, Hannah chưa xác nhận.
+Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, dùng làm mặc định cho đến khi Hannah sửa.
 
 ## Table of Contents
 
@@ -45,7 +45,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 |---|---|---|---|---|---|---|---|
 | OKR-1 | **Ghi đều:** số ngày có ghi ít nhất một task hoặc khoản chi, trong 30 ngày đầu | 0 | 15 | 22 | 28 | Đếm từ dữ liệu trong app, xem sau 30 ngày | E01, E02 |
 | OKR-2 | **Tiến độ goal:** % trung bình của các goal tháng khi hết tháng | Chưa có | 40% | 60% | 80% | Tiến độ goal trong app, xem cuối tháng | E01 |
-| OKR-3 | **Giữ budget:** số tháng không vượt budget, trong 3 tháng đầu | Chưa có | 1 | 2 | 3 | Tổng chi so với budget trong app, xem cuối mỗi tháng | E02 |
+| OKR-3 | **Giữ budget:** số tháng không vượt budget, trong 3 tháng đầu | Chưa có | 1 | 2 | 3 | Chi tiêu so với mọi budget đã cài trong app, xem cuối mỗi tháng | E02 |
 | OKR-4 | **Theo dõi sức khỏe:** số tuần có cập nhật cân nặng hoặc số đo, trong 8 tuần đầu | 0 | 4 | 6 | 8 | Đếm từ dữ liệu trong app, xem sau 8 tuần | E03 |
 
 Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì tiến độ goal (OKR-2) cao nhưng không có ý nghĩa, nên xem kèm số task trong mỗi goal.
@@ -57,7 +57,8 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 - Ghi task mỗi ngày, đánh dấu khi xong. Một task có thể có nhiều subtask.
 - Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong.
 - Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
-- Ghi chi tiêu mỗi ngày, cài budget, xem đã chi bao nhiêu.
+- Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
+- Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo.
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
@@ -91,7 +92,7 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 | Goal | Điều muốn đạt trong một tuần hoặc một tháng, gồm nhiều task | Đang làm, đã đạt |
 | Tag | Nhãn đơn giản gắn vào task và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
-| Budget | Số tiền tối đa muốn chi trong một tháng [ASSUMPTION: một budget chung cho cả tháng] | Trong mức, gần chạm, vượt |
+| Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày | |
 
 **Cách tính tiến độ goal:** số task đã xong chia cho tổng số task của goal. Goal có 10 task, xong 5 task thì tiến độ là 50%. Subtask không tính riêng vào tiến độ. [ASSUMPTION: task có subtask được tính là xong khi mọi subtask đã xong]
@@ -133,8 +134,8 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 ### E02: Chi tiêu
 
 - Sở hữu CAP-4, CAP-5, và lịch nhắc cài budget của CAP-7.
-- Hannah ghi khoản chi, biết còn bao nhiêu trong budget tháng.
-- Kiểm tra được: ghi một khoản chi làm vượt budget thì app báo ngay.
+- Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
+- Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Tác động OKR-1, OKR-3. Cần tag và cách lưu dữ liệu từ E01.
 
 ### E03: Sức khỏe
