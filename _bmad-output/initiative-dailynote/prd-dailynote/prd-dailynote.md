@@ -18,7 +18,7 @@ Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, dùng làm mặc
 - [OKRs](#okrs): thế nào là đáng dùng
 - [Scope and non-goals](#scope-and-non-goals): làm gì, để sau, không làm
 - [Invariants](#invariants): những điều luôn phải đúng
-- [Shared nouns and seams](#shared-nouns-and-seams): task, goal, tag, budget nghĩa là gì
+- [Shared nouns and seams](#shared-nouns-and-seams): việc, tag, budget nghĩa là gì
 - [Journeys](#journeys): một ngày, một tuần, một tháng dùng app
 - [Capabilities Matrix](#capabilities-matrix): khả năng nào thuộc phần nào
 - [Epic map](#epic-map): ba phần và thứ tự làm
@@ -28,37 +28,36 @@ Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, dùng làm mặc
 
 Người đọc bản này là Hannah và các agent sẽ thiết kế và viết code.
 
-Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa được ghi ở đâu. dailynote gom cả ba vào một chỗ, giúp Hannah đi tới goal của tuần và tháng, chăm lo sức khỏe và giữ chi tiêu trong budget.
+Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa được ghi ở đâu. dailynote gom cả ba vào một chỗ, giúp Hannah lưu lại kế hoạch mỗi ngày, chăm lo sức khỏe và giữ chi tiêu trong budget.
 
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
-- **Kế hoạch và Sức khỏe tách riêng:** Kế hoạch chủ yếu để lưu task, việc cần làm mỗi ngày trong đời sống. Goal tuần và tháng là phần phụ, giúp nhóm các task lại. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe, có cách theo dõi riêng.
+- **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
 
-**Mục tiêu: việc ghi chép trở thành thói quen và giúp Hannah đạt goal.**
+**Mục tiêu: việc ghi chép trở thành thói quen và giúp Hannah chăm lo sức khỏe, giữ chi tiêu.**
 
 [ASSUMPTION: toàn bộ các số trong bảng]
 
 | ID | Đo điều gì | Hôm nay | Tạm được | Tốt | Xuất sắc | Cách đo | Epic |
 |---|---|---|---|---|---|---|---|
-| OKR-1 | **Ghi đều:** số ngày có ghi ít nhất một task hoặc khoản chi, trong 30 ngày đầu | 0 | 15 | 22 | 28 | Đếm từ dữ liệu trong app, xem sau 30 ngày | E01, E02 |
-| OKR-2 | **Tiến độ goal:** % trung bình của các goal tháng khi hết tháng | Chưa có | 40% | 60% | 80% | Tiến độ goal trong app, xem cuối tháng | E01 |
+| OKR-1 | **Ghi đều:** số ngày có ghi ít nhất một việc hoặc khoản chi, trong 30 ngày đầu | 0 | 15 | 22 | 28 | Đếm từ dữ liệu trong app, xem sau 30 ngày | E01, E02 |
 | OKR-3 | **Giữ budget:** số tháng không vượt budget, trong 3 tháng đầu | Chưa có | 1 | 2 | 3 | Chi tiêu so với mọi budget đã cài trong app, xem cuối mỗi tháng | E02 |
 | OKR-4 | **Theo dõi sức khỏe:** số tuần có cập nhật cân nặng hoặc số đo, trong 8 tuần đầu | 0 | 4 | 6 | 8 | Đếm từ dữ liệu trong app, xem sau 8 tuần | E03 |
 
-Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì tiến độ goal (OKR-2) cao nhưng không có ý nghĩa, nên xem kèm số task trong mỗi goal.
+Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi cho có, nên xem kèm việc Hannah có mở lại kế hoạch cũ để dùng không.
 
 ## Scope and non-goals
 
 **Làm bây giờ**
 
-- Ghi task mỗi ngày, đánh dấu khi xong. Một task có thể có nhiều subtask.
-- Lên plan và đặt goal cho tuần và tháng. Mỗi goal gồm các task, và tiến độ tính theo số task đã xong.
-- Task lặp lại, ví dụ 3 lần mỗi tuần thì tính là 3 task. [ASSUMPTION]
-- Gắn tag đơn giản cho task và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
+- Ghi các việc dự định làm mỗi ngày. Một việc có thể có nhiều ý nhỏ bên trong.
+- Ghi kế hoạch cho tuần và tháng. [ASSUMPTION: cùng một kiểu ghi như kế hoạch ngày]
+- Việc lặp lại, ví dụ mỗi thứ Hai, để không phải nhập lại. [ASSUMPTION]
+- Gắn tag đơn giản cho việc và khoản chi, ví dụ Bản thân, Gia đình, Nhà cửa.
 - Ghi chi tiêu mỗi ngày và xem đã chi bao nhiêu.
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
@@ -70,13 +69,12 @@ Số đối trọng: nếu mỗi goal chỉ có một, hai task quá dễ thì t
 
 **Để sau**
 
-- Goal dài hơn một tháng, khi Hannah thấy goal tháng không đủ.
 - Thu nhập và mục tiêu tiết kiệm, khi Hannah đã quen ghi chi tiêu. [ASSUMPTION]
 - App iPhone thật có thông báo riêng, khi Hannah đã dùng đều và thấy đáng trả phí.
 
 **Không làm**
 
-- Nối mục tiêu Sức khỏe với goal hoặc task của Kế hoạch.
+- Mục tiêu, % tiến độ, hoặc đánh dấu xong và chưa xong trong phần Kế hoạch.
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
 - Kết nối ngân hàng, tư vấn y tế. [ASSUMPTION]
@@ -94,25 +92,22 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 
 | Tên | Là gì | Trạng thái |
 |---|---|---|
-| Task | Một việc cần làm trong một ngày, có tag, có thể thuộc một goal [ASSUMPTION: mỗi task thuộc tối đa một goal] | Chưa xong, đã xong |
-| Subtask | Một bước nhỏ trong một task | Chưa xong, đã xong |
-| Goal | Điều Hannah muốn đạt trong một tuần hoặc một tháng, gồm nhiều task. Task không bắt buộc phải thuộc goal. Không dùng cho cân nặng và số đo | Đang làm, đã đạt |
-| Tag | Nhãn đơn giản gắn vào task và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
+| Việc | Một dòng kế hoạch cho một ngày, tuần hoặc tháng, có tag | Không có |
+| Ý nhỏ | Một bước nhỏ bên trong một việc | Không có |
+| Tag | Nhãn đơn giản gắn vào việc và khoản chi [ASSUMPTION: dùng chung một bộ, Hannah tự thêm được] | |
 | Khoản chi | Số tiền đã chi trong một ngày, có tag [ASSUMPTION: tính bằng VND] | |
 | Budget | Số tiền tối đa muốn chi trong một tháng, đặt chung cho mọi khoản chi hoặc riêng cho một tag | Trong mức, gần chạm, vượt |
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
 | Mục tiêu cân nặng | Hướng Hannah chọn cho cân nặng | Giảm cân, giữ cân, tăng cân |
-| Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt, khác với goal của phần Kế hoạch | Đang theo, đã đạt |
-
-**Cách tính tiến độ goal:** số task đã xong chia cho tổng số task của goal. Goal có 10 task, xong 5 task thì tiến độ là 50%. Subtask không tính riêng vào tiến độ. [ASSUMPTION: task có subtask được tính là xong khi mọi subtask đã xong]
+| Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt | Đang theo, đã đạt |
 
 **Điểm chạm bên ngoài:** Lịch của iPhone. dailynote tạo lịch nhắc lặp lại, Hannah thêm vào Lịch một lần. Lịch nhắc không chứa số cân, số đo hay số tiền.
 
 ## Journeys
 
-- **UJ-1 — Một ngày:** Hannah mở app, xem các task hôm nay (E01), đánh dấu task đã xong và thấy tiến độ goal tăng (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
-- **UJ-2 — Một tuần:** Hannah đặt goal tuần và chia thành task (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
-- **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và đặt goal tháng (E01).
+- **UJ-1 — Một ngày:** Hannah mở app, xem kế hoạch hôm nay và ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
+- **UJ-2 — Một tuần:** Hannah ghi kế hoạch tuần (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
+- **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và ghi kế hoạch tháng (E01).
 
 [ASSUMPTION: ba luồng trên do John dựng từ lời kể của Hannah]
 
@@ -120,8 +115,8 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 
 | ID | Khả năng | Epic | OKR |
 |---|---|---|---|
-| CAP-1 | **Task và subtask** | E01 | OKR-1 |
-| CAP-2 | **Goal tuần và tháng** | E01 | OKR-2 |
+| CAP-1 | **Việc và ý nhỏ** | E01 | OKR-1 |
+| CAP-2 | **Kế hoạch ngày, tuần, tháng** | E01 | OKR-1 |
 | CAP-3 | **Tag dùng chung** | E01, E02 | OKR-1 |
 | CAP-4 | **Ghi chi tiêu** | E02 | OKR-1, OKR-3 |
 | CAP-5 | **Budget và cảnh báo** | E02 | OKR-3 |
@@ -136,13 +131,13 @@ File xuất chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn
 ### E01: Kế hoạch
 
 - Sở hữu CAP-1, CAP-2, CAP-3, CAP-8.
-- Hannah mở app từ màn hình chính, thấy ngay task hôm nay và ghi thêm task. Khi cần thì đặt goal tuần và tháng.
-- Kiểm tra được: goal có 10 task, đánh dấu xong 5 task thì hiện 50%.
-- Tác động OKR-1, OKR-2. Không cần epic nào khác.
+- Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay và ghi thêm việc.
+- Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
+- Tác động OKR-1. Không cần epic nào khác.
 
 Saved for this epic:
 
-- Task chưa xong khi hết ngày thì ở lại ngày cũ. Mỗi ngày bắt đầu với danh sách mới, muốn làm tiếp thì Hannah tự chuyển task sang ngày khác.
+- Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 
 ### E02: Chi tiêu
 
