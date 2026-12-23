@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.6.7
+version: 1.7.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -37,7 +37,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Phần đầu Tổng quan có nền ombre xanh trời sang xanh lá, tan dần thành trắng, với hình mặt trời mọc và số việc hôm nay. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, Chi tiêu cam mơ sang kem, Sức khỏe xanh trời sang bạc hà, bữa ăn xanh lá nhạt, cam đào cho cảnh báo và tag thứ tư]
 - **Lịch:** nền trắng ở cả ba kiểu xem Ngày, Tuần, Tháng.
 - **Thanh dưới cùng:** Tổng quan, Kế hoạch, Chi tiêu, Sức khỏe, Cài đặt. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
-- **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
+- **Kế hoạch để lưu lại:** phần này ghi các việc dự định làm và các mục tiêu lớn, ví dụ "Đạt 7.0 IELTS". Việc không có xong hay chưa xong. Mục tiêu cân nặng và số đo vẫn chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
 ## OKRs
@@ -59,6 +59,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 **Làm bây giờ**
 
 - Màn hình Tổng quan tóm tắt kế hoạch hôm nay, chi tiêu bằng một biểu đồ đường xem theo tuần hoặc tháng, phần trăm chi theo tag, và cân nặng đang tăng, giữ hay giảm. Bấm vào phần nào thì mở phần đó.
+- Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên và ngày muốn đạt, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
 - Tổng quan có các câu hỏi gợi ý để ghi nhanh: "Hôm nay bạn đã chi gì?", "Bạn đã ăn gì hôm nay?" và câu về cân nặng như "Bạn đã giảm 2 kg".
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
 - Ghi các việc dự định làm mỗi ngày. Mỗi việc có tên, và có thể có mô tả.
@@ -78,7 +79,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Ghi bữa ăn và buổi tập bằng một lần chạm trong màn hình Sức khỏe. Không đếm calo trong ngày.
 - Đặt mục tiêu theo tuần cho buổi tập và ngày có ăn rau, và xem tổng kết tuần.
 - Góc đọc: tra calo và lượng đạm của món ăn, và đọc các bài từ nguồn có tên rõ ràng. Bài hiện ra phù hợp với từng mục sức khỏe, mục tiêu và bộ môn.
-- Đặt ngày muốn đạt, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
+- Đặt ngày muốn đạt cho cân nặng, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
@@ -92,7 +93,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Không làm**
 
-- Mục tiêu, % tiến độ, hoặc đánh dấu xong và chưa xong trong phần Kế hoạch.
+- % tiến độ, hoặc đánh dấu xong và chưa xong trong phần Kế hoạch. Mục tiêu chỉ có tên và ngày, không gắn với các việc. [ASSUMPTION: giữ theo ý Hannah trước đây là Kế hoạch chỉ để lưu lại]
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
 - Cộng calo ăn vào mỗi ngày, chấm điểm món ăn, đếm chuỗi ngày liên tục. [ASSUMPTION: theo [nghiên cứu phần Sức khỏe](../research-suc-khoe/research-suc-khoe.md)]
@@ -113,6 +114,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Tên | Là gì | Trạng thái |
 |---|---|---|
 | Việc | Một dòng kế hoạch thuộc một ngày, có tag kế hoạch, có thể có giờ bắt đầu và kết thúc | Không có |
+| Mục tiêu kế hoạch | Điều Hannah muốn đạt, gồm tên và ngày muốn đạt | Còn bao nhiêu ngày, đúng hôm nay, đã qua |
 | Mô tả | Phần ghi thêm của một việc, có thể nhiều dòng, ví dụ các bước nhỏ. Không bắt buộc | Không có |
 | Tag kế hoạch | Nhãn có màu gắn vào việc: Công việc, Giải trí, Làm đẹp, Cá nhân, và các tag người dùng tự tạo | |
 | Tag chi tiêu | Nhãn có màu gắn vào khoản chi: Bản thân, Gia đình, Nhà cửa, Học tập, và các tag người dùng tự tạo | |
@@ -133,7 +135,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 ## Journeys
 
 - **UJ-1 — Một ngày:** Hannah mở app, xem Tổng quan rồi ghi thêm việc (E01). Mua gì thì ghi khoản chi kèm tag (E02), và app báo nếu gần chạm budget (E02).
-- **UJ-2 — Một tuần:** Hannah xem lịch tuần và ghi việc cho các ngày tới (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
+- **UJ-2 — Một tuần:** Hannah xem lịch tuần và ghi việc cho các ngày tới, nhìn số ngày còn lại của mục tiêu ở Tổng quan (E01). Lịch iPhone nhắc, Hannah ghi cân nặng và số đo rồi xem thay đổi so với tuần trước và còn cách mức mong muốn bao nhiêu (E03).
 - **UJ-3 — Một tháng:** Lịch iPhone nhắc, Hannah cài budget tháng mới (E02), xem tháng trước chi vào tag nào nhiều (E02) và xem lịch tháng để ghi việc (E01).
 
 [ASSUMPTION: ba luồng trên do John dựng từ lời kể của Hannah]
@@ -156,6 +158,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-12 | **Góc đọc: calo, đạm và bài viết phù hợp** | E03 | OKR-4 |
 | CAP-13 | **Màn hình Cài đặt** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-14 | **Bộ môn thể thao** | E03 | OKR-4 |
+| CAP-15 | **Mục tiêu kế hoạch và ngày muốn đạt** | E01 | OKR-1 |
 
 ## Epic map
 
@@ -163,15 +166,21 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, khung màn hình, phần tag, nhắc nhở và dữ liệu của CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
+- Sở hữu CAP-1, CAP-2, CAP-15, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, khung màn hình, phần tag, nhắc nhở và dữ liệu của CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
 - Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay ở Tổng quan, mở lịch khi cần, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
+- Kiểm tra được: tạo mục tiêu "Đạt 7.0 IELTS" với một ngày sau hôm nay thì Tổng quan hiện tên, ngày và đúng số ngày còn lại.
 - Tác động OKR-1. Không cần epic nào khác.
 
 Saved for this epic:
 
-- [ASSUMPTION: Tổng quan hiện số việc hôm nay, việc đầu tiên và dải giờ trong ngày, còn nút thêm ở đó cho chọn ghi việc, khoản chi hoặc cân nặng]
+- [ASSUMPTION: Tổng quan hiện số việc hôm nay, việc đầu tiên và dải giờ trong ngày, còn nút thêm ở đó cho chọn ghi việc, mục tiêu, khoản chi hoặc cân nặng]
 - [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
+- Nút dấu cộng trong Kế hoạch cho chọn Việc hoặc Mục tiêu.
+- [ASSUMPTION: mục tiêu cần cả tên và ngày muốn đạt, và ngày phải sau hôm nay. Thiếu phần nào thì app báo ngay dưới ô đó]
+- [ASSUMPTION: có thể có nhiều mục tiêu, mục tiêu có ngày gần nhất hiện trước. Bấm vào mục tiêu để sửa hoặc xóa]
+- [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tuần và Tháng của Kế hoạch, phía trên lịch]
+- [ASSUMPTION: đến ngày thì ghi "Hôm nay", sau đó ghi "Đã qua" mấy ngày. App không tự xóa mục tiêu. Chưa có mục tiêu nào thì Tổng quan hỏi "Bạn muốn đạt điều gì?"]
 - Việc nằm ở ngày đã ghi, không tự chuyển sang ngày khác. Muốn làm vào ngày khác thì Hannah tự chuyển.
 - Tên việc là phần bắt buộc duy nhất. Bấm Lưu khi tên trống hoặc chỉ có dấu cách thì app không lưu, viền ô tên màu đỏ và ghi "Bạn chưa ghi tên việc." ngay dưới ô. Những phần đã điền vẫn giữ nguyên, gõ tên vào là hết báo lỗi.
 - Khi ghi việc, người dùng tạo được tag mới ngay tại chỗ chọn tag. Ô tên tag có gợi ý ví dụ, như tên dự án "Dự án website". Lưu tag xong thì quay lại việc đang ghi, tag mới được chọn sẵn.
