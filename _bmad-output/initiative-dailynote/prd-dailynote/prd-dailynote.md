@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.5.0
+version: 1.6.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-23"
@@ -34,7 +34,8 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
 - **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
-- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, cảnh báo và các card ở Tổng quan. Tổng quan theo mẫu Hannah chọn: nền chuyển màu mềm, họa tiết cánh hoa, chữ lớn nét thanh, card chuyển màu.
+- **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, cảnh báo và các card ở Tổng quan. Tổng quan có bảng màu riêng, không giống mẫu tham khảo: nền bình minh màu mơ, đồi xanh lá xám, thẻ màu bơ, xanh lá nhạt và cam đất nhạt.
+- **Thanh dưới cùng:** Tổng quan, Kế hoạch, Chi tiêu, Sức khỏe, Cài đặt. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
 - **Kế hoạch chỉ để lưu lại:** phần này ghi các việc dự định làm. Không có mục tiêu, không có xong hay chưa xong. Mục tiêu cân nặng và số đo chỉ nằm trong Sức khỏe.
 - **Điểm xuất phát:** repo chưa có code, và không có dữ liệu cũ cần chuyển sang.
 
@@ -71,14 +72,16 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Cài budget tháng theo cách người dùng chọn: một budget chung, hoặc mỗi tag một budget. [ASSUMPTION: có thể dùng cả hai cùng lúc]
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
 - Chọn mục tiêu cân nặng ở bước đầu tiên của Sức khỏe: giảm cân, giữ cân hoặc tăng cân. Đổi lại sau trong mục "Đổi mục tiêu". Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
+- Chọn bộ môn thể thao đang tham gia khi bắt đầu Sức khỏe: Gym, Yoga, Chạy bộ, Khác.
 - Ghi bữa ăn và buổi tập bằng một lần chạm trong màn hình Sức khỏe. Không đếm calo trong ngày.
 - Đặt mục tiêu theo tuần cho buổi tập và ngày có ăn rau, và xem tổng kết tuần.
-- Góc đọc: tra calo và lượng đạm của món ăn, và đọc các bài về thói quen ăn uống từ nguồn có tên rõ ràng.
+- Góc đọc: tra calo và lượng đạm của món ăn, và đọc các bài từ nguồn có tên rõ ràng. Bài hiện ra phù hợp với từng mục sức khỏe, mục tiêu và bộ môn.
 - Đặt ngày muốn đạt, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
 - Xuất dữ liệu ra một file và nạp lại từ file đó.
+- Màn hình Cài đặt, mở từ thanh dưới cùng. [ASSUMPTION: gồm mục tiêu và bộ môn, tag, budget, nhắc nhở, xuất và nạp file]
 
 **Để sau**
 
@@ -116,6 +119,8 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Số đo | Cân nặng và số đo cơ thể tại một ngày. Lần nhập đầu tiên là mức bắt đầu | |
 | Mục tiêu cân nặng | Hướng Hannah chọn cho cân nặng | Giảm cân, giữ cân, tăng cân |
 | Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt | Đang theo, đã đạt |
+| Bộ môn | Môn thể thao Hannah đang tham gia: Gym, Yoga, Chạy bộ, Khác | |
+| Bài viết | Tiêu đề, tóm tắt, nguồn và đường dẫn, gắn với một mục (ăn uống, tập luyện, cân nặng), có thể gắn thêm mục tiêu hoặc bộ môn | |
 | Bữa ăn | Sáng, trưa hoặc tối của một ngày, đánh dấu có rau, có đạm, có đồ ngọt hoặc chiên | |
 | Buổi tập | Một lần tập đã làm trong ngày, gồm loại và số phút | |
 | Mục tiêu tuần | Số buổi tập và số ngày có ăn rau muốn đạt mỗi tuần | Đang theo, đủ |
@@ -146,7 +151,9 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-9 | **Màn hình Tổng quan** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-10 | **Ghi bữa ăn và buổi tập một chạm** | E03 | OKR-4 |
 | CAP-11 | **Mục tiêu tuần và tổng kết tuần** | E03 | OKR-4 |
-| CAP-12 | **Góc đọc: calo, đạm và bài viết** | E03 | OKR-4 |
+| CAP-12 | **Góc đọc: calo, đạm và bài viết phù hợp** | E03 | OKR-4 |
+| CAP-13 | **Màn hình Cài đặt** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
+| CAP-14 | **Bộ môn thể thao** | E03 | OKR-4 |
 
 ## Epic map
 
@@ -154,7 +161,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
+- Sở hữu CAP-1, CAP-2, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, khung màn hình, phần tag, nhắc nhở và dữ liệu của CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
 - Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay ở Tổng quan, mở lịch khi cần, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Tác động OKR-1. Không cần epic nào khác.
@@ -174,7 +181,7 @@ Saved for this epic:
 
 ### E02: Chi tiêu
 
-- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, và lịch nhắc cài budget của CAP-7.
+- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, phần budget của CAP-13, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
@@ -188,10 +195,11 @@ Saved for this epic:
 
 ### E03: Sức khỏe
 
-- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, phần sức khỏe của CAP-9, và lịch nhắc hằng tuần của CAP-7.
+- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, phần sức khỏe của CAP-9 và CAP-13, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Kiểm tra được: từ màn hình Sức khỏe, ghi một buổi tập có sẵn hoặc một bữa ăn có rau chỉ mất một lần chạm, và chạm lại thì bỏ.
+- Kiểm tra được: chọn Yoga và giảm cân, thì Góc đọc hiện bài về yoga và giảm cân trước, không hiện bài chạy bộ trong phần Cho bạn.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 Saved for this epic:
@@ -199,6 +207,10 @@ Saved for this epic:
 - Nguyên tắc: dễ nhập nhất cho người dùng, bớt các bước rắc rối.
 - Sức khỏe có ba mục: Hôm nay, Cân nặng, Góc đọc. [ASSUMPTION: mở vào Hôm nay]
 - Bữa ăn: mỗi bữa có ba nút Rau, Đạm, Ngọt hoặc chiên. Chạm là lưu, không có nút Lưu.
+- Bộ môn: chọn cùng màn hình với mục tiêu ở lần đầu. [ASSUMPTION: chọn được nhiều môn, bỏ qua được, chọn Khác thì ghi được tên môn, đổi lại trong "Đổi mục tiêu" hoặc Cài đặt]
+- [ASSUMPTION: bộ môn đã chọn hiện đầu tiên trong các nút ghi buổi tập một chạm]
+- Bài viết theo mục: phần ăn ở Hôm nay gợi ý bài ăn uống, phần tập gợi ý bài về bộ môn, mục Cân nặng gợi ý bài theo mục tiêu giảm, giữ hoặc tăng cân. [ASSUMPTION: mỗi chỗ một bài]
+- [ASSUMPTION: Góc đọc có bốn nhóm bài: Cho bạn, Ăn uống, Tập luyện, Cân nặng. Mỗi bài ghi lý do hiện ra, ví dụ "Vì bạn tập Yoga"]
 - Buổi tập: các buổi hay tập hiện sẵn kèm số phút, chạm là lưu. Loại khác thì chọn loại rồi chạm số phút.
 - Mục tiêu tuần: làm ngày nào cũng được, lỡ một ngày vẫn bù được trong tuần. [ASSUMPTION: mức ban đầu là 3 buổi tập và 5 ngày có ăn rau, sửa được]
 - Tổng kết tuần tự có, không cần nhập gì. Cuối tổng kết có ba gợi ý nhỏ, chạm một gợi ý thì ghi vào Kế hoạch tuần sau. [ASSUMPTION]
@@ -207,7 +219,7 @@ Saved for this epic:
 - Số calo và đạm là số ước tính. Các món Việt chưa có số đạm vì chưa tìm được nguồn. Trước khi làm thật, đối chiếu với Bảng thành phần thực phẩm Việt Nam.
 - Góc đọc, phần bài viết: tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
-- Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe.
+- Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe. [ASSUMPTION: Cài đặt cũng mở được mục này]
 - Chọn mục tiêu xong, nhập cân nặng bắt đầu và số đo bắt đầu.
 - Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn. Phần mong muốn hiện đủ các số đo như phần hiện tại, kể cả số chưa ghi mức hiện tại.
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
