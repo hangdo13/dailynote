@@ -1,10 +1,10 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.14.0
+version: 1.15.0
 status: final
 created: "2026-12-23"
-updated: "2026-12-23"
+updated: "2026-12-24"
 sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
 ---
 
@@ -189,6 +189,8 @@ Saved for this epic:
 - [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
 - Nút dấu cộng trong Kế hoạch cho chọn Việc hoặc Mục tiêu.
 - [ASSUMPTION: mục tiêu cần cả tên và ngày muốn đạt, và ngày phải sau hôm nay. Thiếu phần nào thì app báo ngay dưới ô đó]
+- Bấm vào ô "Ngày muốn đạt" thì mở lịch của app để chọn ngày. [ASSUMPTION: chạm tên tháng để nhảy nhanh tới tháng và năm khác, có bốn nút chọn nhanh 1 tháng, 3 tháng, 6 tháng, 1 năm. Ngày đã qua và hôm nay không chọn được. Dưới lịch ghi ngày đang chọn và số ngày còn lại]
+- Hai ô giờ bắt đầu và kết thúc luôn nằm cạnh nhau, không chồng lên nhau trên iPhone.
 - [ASSUMPTION: có thể có nhiều mục tiêu, mục tiêu có ngày gần nhất hiện trước. Bấm vào mục tiêu để sửa hoặc xóa]
 - [ASSUMPTION: mục tiêu cũng hiện ở kiểu xem Tháng của Kế hoạch, phía trên lịch]
 - Có nhiều mục tiêu thì thanh mục tiêu trong Kế hoạch vẫn là một khối đứng yên, mỗi lần hiện một mục tiêu. Vuốt trái hoặc phải để lật sang mục tiêu khác ngay trong khối đó. [ASSUMPTION: xếp theo ngày muốn đạt gần nhất, có dấu chấm trang ở dưới, chỉ có một mục tiêu thì không hiện chấm]
