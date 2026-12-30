@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.17.0
+version: 1.18.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -217,6 +217,7 @@ Saved for this epic:
 - Kiểm tra được: tạo budget riêng Du lịch 10.000.000 đ, ghi khoản chi 2.400.000 đ với tag Du lịch thì budget đó còn 7.600.000 đ.
 - Kiểm tra được: ghi tiền thu 1.000.000 đ vào Tiết kiệm và chọn budget Du lịch thì Tiết kiệm tăng 1.000.000 đ, budget Du lịch còn thêm 1.000.000 đ, tổng đã chi trong tháng không đổi.
 - Kiểm tra được: budget để dành Mua laptop cần 20.000.000 đ, đã để dành 8.000.000 đ, ghi tiền thu 2.000.000 đ vào budget này thì card hiện còn thiếu 10.000.000 đ.
+- Kiểm tra được: budget để dành Mua laptop còn thiếu 12.000.000 đ, ghi tiền thu 12.000.000 đ vào budget này thì app báo đủ tiền và card ghi "Đã đủ". Ghi thêm 500.000 đ nữa thì app không báo lại.
 - Kiểm tra được: Tiền mặt có 3.500.000 đ, ghi tiền thu 1.000.000 đ thì thành 4.500.000 đ, ghi tiếp khoản chi 200.000 đ thì còn 4.300.000 đ. Hai tài khoản kia không đổi.
 - Kiểm tra được: ghi bù một khoản thu hoặc chi của ngày cũ thì số tiền của tài khoản vẫn tăng hoặc giảm đúng số đó.
 - Kiểm tra được: khoản Tiền điện 640.000 đ trả từ ngân hàng, sửa thành 600.000 đ thì ngân hàng tăng 40.000 đ. Xóa khoản đó thì ngân hàng tăng nốt 600.000 đ, và tổng đã chi giảm theo.
@@ -252,6 +253,8 @@ Saved for this epic:
 - Khi tạo budget riêng trong phần Chi tiêu, Hannah chọn một trong hai loại, và cả hai loại cùng tồn tại:
   - **Có sẵn tiền:** gồm tên, số tiền dự định chi và tài khoản lấy tiền. Card ghi đã chi bao nhiêu và còn được chi bao nhiêu.
   - **Để dành dần:** gồm tên, số tiền cần có, số đã để dành được và tài khoản để tiền. Card ghi đã để dành bao nhiêu và còn thiếu bao nhiêu. Đủ rồi thì ghi "Đã đủ". Chi từ budget này thì card ghi thêm đã chi và còn lại bao nhiêu trong số để dành.
+- Khi budget để dành vừa đủ số tiền cần có, app hiện thông báo ngay sau khi lưu: tên budget, đã để dành bao nhiêu, dư bao nhiêu nếu có, và tiền đang để ở tài khoản nào.
+- [ASSUMPTION: thông báo hiện trong app, một lần khi budget chuyển từ thiếu sang đủ, kể cả khi Hannah tự sửa số đã để dành. Ghi thêm tiền sau đó thì không báo lại. Số để dành tụt xuống dưới mức cần rồi đủ lại thì báo lại]
 - [ASSUMPTION: số đã để dành không bắt buộc nhập và sửa được bất cứ lúc nào, ví dụ khi dành thêm từ tiền đang có. Chi tiền không làm số "còn thiếu" tăng lại. Tạo xong thì không đổi loại]
 - [ASSUMPTION: tên budget tự thành một tag chi tiêu, ghi khoản chi với tag đó thì trừ vào budget này. Không giới hạn thời gian, cộng qua nhiều tháng]
 - [ASSUMPTION: tạo budget riêng chưa trừ tiền trong tài khoản, chỉ khoản chi mới trừ. Khi ghi khoản chi với tag của budget đó, "Trả từ" chọn sẵn tài khoản của budget, và Hannah đổi được sang tài khoản khác]
