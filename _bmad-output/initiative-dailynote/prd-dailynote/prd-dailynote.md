@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.21.1
+version: 1.22.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -93,7 +93,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
 - Nút chuông mở trang Thông báo, gom thông báo của Kế hoạch, Chi tiêu và Sức khỏe.
 - Xuất dữ liệu ra một file và nạp lại từ file đó.
-- Màn hình Cài đặt, mở từ thanh dưới cùng. [ASSUMPTION: gồm mục tiêu và bộ môn, tag, budget, nhắc nhở, xuất và nạp file]
+- Màn hình Cài đặt, mở từ thanh dưới cùng, chỉ gồm phần chung của app. Tag, budget, mục tiêu và bộ môn được sửa ngay trong từng phần. [ASSUMPTION: phần chung gồm nhắc nhở, xuất và nạp file, tên và phiên bản app]
 
 **Để sau**
 
@@ -167,7 +167,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-10 | **Calo cần ăn mỗi ngày** | E03 | OKR-4 |
 | CAP-11 | **Tìm kcal của món ăn** | E03 | OKR-4 |
 | CAP-12 | **Góc đọc: bài viết phù hợp** | E03 | OKR-4 |
-| CAP-13 | **Màn hình Cài đặt** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
+| CAP-13 | **Màn hình Cài đặt** | E01 | OKR-1 |
 | CAP-14 | **Bộ môn thể thao** | E03 | OKR-4 |
 | CAP-15 | **Mục tiêu kế hoạch và ngày muốn đạt** | E01 | OKR-1 |
 
@@ -177,7 +177,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, CAP-15, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, khung màn hình, phần tag, nhắc nhở và dữ liệu của CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
+- Sở hữu CAP-1, CAP-2, CAP-15, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
 - Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay ở Tổng quan, mở lịch khi cần, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Kiểm tra được: tạo mục tiêu "Đạt 7.0 IELTS" với một ngày sau hôm nay thì Tổng quan hiện tên, ngày và đúng số ngày còn lại.
@@ -218,7 +218,7 @@ Saved for this epic:
 
 ### E02: Chi tiêu
 
-- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, phần budget của CAP-13, và lịch nhắc cài budget của CAP-7.
+- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Kiểm tra được: tổng tài sản là 48.500.000 đ, ghi khoản chi 500.000 đ hôm nay trả từ Tiền mặt thì Tiền mặt giảm 500.000 đ và tổng hiện 48.000.000 đ.
@@ -247,6 +247,7 @@ Saved for this epic:
 - Nút "Chi tiêu hôm nay" ở Tổng quan ghi tổng đã chi trong ngày, bấm vào thì chuyển sang màn hình nhập chi tiêu, theo thứ tự: ngày chi, số tiền, chi cho việc gì, tag, trả từ. "Chi cho việc gì" do Hannah tự gõ, app không liệt kê gợi ý. "Trả từ" liệt kê tên các tài khoản Hannah đang có. Lưu xong thì quay lại Tổng quan. [ASSUMPTION: chỉ số tiền là bắt buộc, và nút dấu cộng trong Chi tiêu cũng mở màn hình này]
 - [ASSUMPTION: khoản chi mặc định ghi vào hôm nay, và chọn được ngày khác khi ghi bù]
 - [ASSUMPTION: khoản chi không chọn tag vẫn lưu được, và chỉ tính vào budget chung]
+- Budget chung và budget theo tag của tháng được cài và sửa trong Chi tiêu, bằng nút "Sửa budget tháng" ở card biểu đồ. Để trống nếu không cần. [ASSUMPTION: vị trí của nút này]
 - [ASSUMPTION: sang tháng mới, app dùng lại budget tháng trước cho đến khi Hannah đổi]
 - App báo "gần chạm" khi chi đến 80% budget.
 - Donut chart chia tổng đã chi trong tháng theo tag, dùng đúng màu của tag. Ở giữa ghi tổng đã chi, bên cạnh ghi tên tag, số tiền và phần trăm. [ASSUMPTION: chạm một đoạn hoặc một tag thì ở giữa hiện số của tag đó, chạm lại thì về tổng. Phần budget còn lại ghi bằng chữ dưới biểu đồ]
@@ -271,7 +272,7 @@ Saved for this epic:
 
 ### E03: Sức khỏe
 
-- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, phần sức khỏe của CAP-9 và CAP-13, và lịch nhắc hằng tuần của CAP-7.
+- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, phần sức khỏe của CAP-9, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Kiểm tra được: gõ "pho" thì ra Phở bò kèm số kcal. Gõ món chưa có thì nhập được số kcal để thêm món, và lần sau tìm ra món đó.
@@ -293,7 +294,7 @@ Saved for this epic:
   - Chỉ tính cho người từ 19 tuổi. App ghi rõ đây là số ước tính, và người mang thai, cho con bú hoặc có bệnh nên hỏi bác sĩ.
   - Chiều cao, năm sinh, giới tính, số buổi tập chỉ nhập một lần, và tự nhập số calo cũng được.
   - Chia gợi ý cho sáng, trưa, tối khoảng 25%, 40%, 35%.
-- Bộ môn: chọn cùng màn hình với mục tiêu ở lần đầu. [ASSUMPTION: chọn được nhiều môn, bỏ qua được, chọn Khác thì ghi được tên môn, đổi lại trong "Đổi mục tiêu" hoặc Cài đặt]
+- Bộ môn: chọn cùng màn hình với mục tiêu ở lần đầu. [ASSUMPTION: chọn được nhiều môn, bỏ qua được, chọn Khác thì ghi được tên môn, đổi lại trong "Đổi mục tiêu"]
 - Góc đọc là một danh sách bài báo duy nhất, không có nút lọc hay nhóm con. Bài hợp với mục tiêu và bộ môn hiện trước, rồi tới bài chung. [ASSUMPTION: bài của môn không chọn thì không hiện, và mỗi bài ghi lý do, ví dụ "Vì bạn tập Yoga"]
 - Tra cứu calo là một mục riêng, mở được từ Tổng quan. Tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
 - [ASSUMPTION: món chưa có thì Hannah tự thêm kèm số kcal, và xóa được món mình thêm. Khi làm thật cần mở rộng bảng, vì bản mẫu mới có 25 món]
@@ -308,7 +309,7 @@ Saved for this epic:
 - Trước khi làm thật, đối chiếu và mở rộng bảng bằng trang tra cứu của Viện Dinh dưỡng Quốc gia: [món ăn](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an), [thực phẩm](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham). [ASSUMPTION: chưa đọc được số liệu ở hai trang này, và chưa rõ điều kiện dùng lại dữ liệu]
 - Mỗi bài trong Góc đọc có tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
-- Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe. [ASSUMPTION: Cài đặt cũng mở được mục này]
+- Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe.
 - Chọn mục tiêu xong, nhập cân nặng bắt đầu và số đo bắt đầu.
 - Sau đó có thể nhập cân nặng mong muốn và số đo mong muốn. Phần mong muốn hiện đủ các số đo như phần hiện tại, kể cả số chưa ghi mức hiện tại.
 - Khi đạt được mức đó, app mới hiển thị chỗ nhập mức mong muốn tiếp theo.
