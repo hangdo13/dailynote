@@ -6,6 +6,7 @@ Web app cá nhân cho một người dùng, mở từ màn hình chính iPhone, 
 
 ## Quy tắc bắt buộc
 
+- Khi còn phân vân, thắc mắc hoặc chưa rõ kết quả, phải hỏi và chờ chủ repo xác nhận trước khi thực hiện hay thay đổi. Không tự đoán rồi làm. Gom các câu hỏi vào một lần, kèm phương án đề xuất.
 - Không gửi dữ liệu người dùng tới bất kỳ server nào, kể cả analytics, báo lỗi và đồng bộ cloud. Lưu trên máy; dữ liệu chỉ rời app qua file xuất do người dùng tự bấm.
 - Mọi màn hình phải mở được, xem được và ghi được khi mất mạng. Ngoại lệ duy nhất: mở bài viết ở trang gốc.
 - Đổi cấu trúc dữ liệu thì phải kèm bước chuyển đổi giữ nguyên mọi bản ghi cũ, và cập nhật cả phần xuất và nạp file.
@@ -30,5 +31,5 @@ Web app cá nhân cho một người dùng, mở từ màn hình chính iPhone, 
 
 - Chữ trên giao diện viết bằng tiếng Việt có dấu. Tên ba phần luôn đúng là "Kế hoạch", "Chi tiêu", "Sức khỏe".
 - Trả lời chủ repo bằng tiếng Việt, câu ngắn, ít thuật ngữ kỹ thuật.
-- Trong PRD, `[ASSUMPTION: ...]` là đề xuất chưa được xác nhận: làm theo như mặc định, nhưng nêu rõ khi quyết định đó khó đổi về sau.
+- Trong PRD, `[ASSUMPTION: ...]` là đề xuất chưa được xác nhận: trước khi làm một tính năng, liệt kê các đề xuất liên quan để chủ repo xác nhận một lần.
 - Không sửa tay `.claude/skills/`, `_bmad/scripts/` hay `skills-lock.json`, vì cập nhật BMad sẽ ghi đè. Muốn đổi cách BMad chạy thì đặt trong `_bmad/custom/` bằng skill `bmad-customize`.
