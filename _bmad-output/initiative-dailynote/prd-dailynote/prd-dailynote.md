@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.20.0
+version: 1.21.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -84,8 +84,9 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
 - Chọn mục tiêu cân nặng ở bước đầu tiên của Sức khỏe: giảm cân, giữ cân hoặc tăng cân. Đổi lại sau trong mục "Đổi mục tiêu". Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
 - Chọn bộ môn thể thao đang tham gia khi bắt đầu Sức khỏe: Gym, Yoga, Chạy bộ, Khác.
-- Màn hình chung của Sức khỏe: cân nặng hiện tại, cân nặng cần đạt, số đo, số calo cần ăn hôm nay và phần tra kcal của món ăn.
-- Góc đọc: tra calo và lượng đạm của món ăn, và đọc các bài từ nguồn có tên rõ ràng. Bài hiện ra phù hợp với từng mục sức khỏe, mục tiêu và bộ môn.
+- Màn hình chung của Sức khỏe: cân nặng hiện tại, cân nặng cần đạt, biểu đồ cân nặng, số đo và số calo cần ăn hôm nay.
+- Tra cứu calo: tìm kcal và lượng đạm của món ăn.
+- Góc đọc: chỉ gồm các bài báo sức khỏe từ nguồn có tên rõ ràng, phù hợp với mục tiêu và bộ môn.
 - Đặt ngày muốn đạt cho cân nặng, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
@@ -275,14 +276,14 @@ Saved for this epic:
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Kiểm tra được: gõ "pho" thì ra Phở bò kèm số kcal. Gõ món chưa có thì nhập được số kcal để thêm món, và lần sau tìm ra món đó.
 - Kiểm tra được: nữ sinh năm 2000, cao 160 cm, nặng 56,4 kg, tập 1 đến 3 buổi mỗi tuần, muốn giảm còn 54 kg thì app ghi hôm nay cần ăn đủ khoảng 1.500 kcal.
-- Kiểm tra được: chọn Yoga và giảm cân, thì Góc đọc hiện bài về yoga và giảm cân trước, không hiện bài chạy bộ trong phần Cho bạn.
+- Kiểm tra được: chọn Yoga và giảm cân, thì Góc đọc hiện bài về yoga và giảm cân trước, không hiện bài chạy bộ.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 Saved for this epic:
 
 - Nguyên tắc: dễ nhập nhất cho người dùng, bớt các bước rắc rối.
-- Sức khỏe có ba mục: Chung, Cân nặng, Góc đọc. Mở vào Chung.
-- Mục Chung gồm, từ trên xuống: cân nặng hiện tại và cân nặng cần đạt kèm thanh tiến độ, số đo kèm mức thay đổi, số calo cần ăn hôm nay, phần tra cứu calo.
+- Sức khỏe có ba mục: Chung, Tra cứu calo, Góc đọc. Mở vào Chung.
+- Mục Chung gồm, từ trên xuống: thẻ cân nặng (hiện tại, cần đạt, biểu đồ, nút Đổi mục tiêu), số đo kèm mức thay đổi và mức cần đạt, số calo cần ăn hôm nay.
 - Không có câu hỏi hay thông báo "Bạn đã ăn gì hôm nay?" ở bất cứ đâu, kể cả Tổng quan.
 - Ghi cân nặng và số đo trên cùng một màn hình. [ASSUMPTION: chỉ ghi số đo mà không cân cũng lưu được]
 - Calo cần ăn hôm nay [ASSUMPTION]:
@@ -293,12 +294,11 @@ Saved for this epic:
   - Chiều cao, năm sinh, giới tính, số buổi tập chỉ nhập một lần, và tự nhập số calo cũng được.
   - Chia gợi ý cho sáng, trưa, tối khoảng 25%, 40%, 35%.
 - Bộ môn: chọn cùng màn hình với mục tiêu ở lần đầu. [ASSUMPTION: chọn được nhiều môn, bỏ qua được, chọn Khác thì ghi được tên môn, đổi lại trong "Đổi mục tiêu" hoặc Cài đặt]
-- Bài viết theo mục: mục Cân nặng gợi ý bài theo mục tiêu giảm, giữ hoặc tăng cân. Các bài khác nằm trong Góc đọc. [ASSUMPTION: mỗi chỗ một bài]
-- [ASSUMPTION: Góc đọc có bốn nhóm bài: Cho bạn, Ăn uống, Tập luyện, Cân nặng. Mỗi bài ghi lý do hiện ra, ví dụ "Vì bạn tập Yoga"]
-- Tìm kcal: có ở mục Chung và trong Góc đọc, mở được từ Tổng quan. Tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
+- Góc đọc là một danh sách bài báo duy nhất, không có nút lọc hay nhóm con. Bài hợp với mục tiêu và bộ môn hiện trước, rồi tới bài chung. [ASSUMPTION: bài của môn không chọn thì không hiện, và mỗi bài ghi lý do, ví dụ "Vì bạn tập Yoga"]
+- Tra cứu calo là một mục riêng, mở được từ Tổng quan. Tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
 - [ASSUMPTION: món chưa có thì Hannah tự thêm kèm số kcal, và xóa được món mình thêm. Khi làm thật cần mở rộng bảng, vì bản mẫu mới có 25 món]
 - Số calo và đạm là số ước tính. Các món Việt chưa có số đạm vì chưa tìm được nguồn. Trước khi làm thật, đối chiếu với Bảng thành phần thực phẩm Việt Nam.
-- Góc đọc, phần bài viết: tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
+- Mỗi bài trong Góc đọc có tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
 - Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe. [ASSUMPTION: Cài đặt cũng mở được mục này]
 - Chọn mục tiêu xong, nhập cân nặng bắt đầu và số đo bắt đầu.
