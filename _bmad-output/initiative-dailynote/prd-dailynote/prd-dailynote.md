@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.19.0
+version: 1.20.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -63,7 +63,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
   - **Mục tiêu:** các mục tiêu, ngày muốn đạt và số ngày còn lại.
   - **Chi tiêu:** số tiền đã chi và biểu đồ đường xem theo tuần hoặc tháng. Nút "Chi tiêu hôm nay" mở màn hình nhập chi tiêu.
   - **Cân nặng:** đã tăng hoặc giảm bao nhiêu kg, và đang tăng, giữ hay giảm.
-  - **Bữa ăn:** câu hỏi "Bạn đã ăn gì hôm nay?" và nút mở màn hình nhập món ăn. Card này và card Cân nặng là hai ô vuông nền trắng cạnh nhau.
+  - **Tra kcal:** câu hỏi "Món này bao nhiêu kcal?" và nút mở phần tìm món. Card này và card Cân nặng là hai ô vuông nền trắng cạnh nhau.
 - Tạo mục tiêu trong Kế hoạch từ nút dấu cộng phía trên. Mỗi mục tiêu có tên, ngày muốn đạt và mô tả nếu muốn ghi, ví dụ "Đạt 7.0 IELTS", ngày 30/6/2027. Mục tiêu hiện ở Tổng quan kèm số ngày còn lại.
 - Tạo mục tiêu xong thì tên mục tiêu trở thành một tag mới của Kế hoạch. Khi ghi việc, chọn tag đó để biết việc thuộc mục tiêu nào.
 - Hiển thị kế hoạch dưới dạng lịch, mỗi việc có màu theo tag. Bấm vào tag để ẩn hoặc hiện.
@@ -84,8 +84,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Ghi cân nặng và số đo, bắt đầu từ mức ban đầu. Số đo không bắt buộc ghi.
 - Chọn mục tiêu cân nặng ở bước đầu tiên của Sức khỏe: giảm cân, giữ cân hoặc tăng cân. Đổi lại sau trong mục "Đổi mục tiêu". Đặt mức mong muốn, và đặt mức tiếp theo khi đã đạt.
 - Chọn bộ môn thể thao đang tham gia khi bắt đầu Sức khỏe: Gym, Yoga, Chạy bộ, Khác.
-- Ghi món đã ăn theo bữa sáng, trưa, tối. Đánh dấu bữa ăn và ghi buổi tập bằng một lần chạm trong màn hình Sức khỏe. Không đếm calo trong ngày.
-- Đặt mục tiêu theo tuần cho buổi tập và ngày có ăn rau, và xem tổng kết tuần.
+- Màn hình chung của Sức khỏe: cân nặng hiện tại, cân nặng cần đạt, số đo, số calo cần ăn hôm nay và phần tra kcal của món ăn.
 - Góc đọc: tra calo và lượng đạm của món ăn, và đọc các bài từ nguồn có tên rõ ràng. Bài hiện ra phù hợp với từng mục sức khỏe, mục tiêu và bộ môn.
 - Đặt ngày muốn đạt cho cân nặng, app nhắc nhẹ khi tốc độ quá gấp. [ASSUMPTION]
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
@@ -104,7 +103,8 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Tiến độ của mục tiêu, và đánh dấu xong hay chưa xong trong phần Kế hoạch. Tag mục tiêu chỉ để biết việc đó thuộc mục tiêu nào.
 - Tài khoản, đăng nhập, nhiều người dùng.
 - Đồng bộ hoặc sao lưu dữ liệu lên cloud.
-- Cộng calo ăn vào mỗi ngày, chấm điểm món ăn, đếm chuỗi ngày liên tục. [ASSUMPTION: theo [nghiên cứu phần Sức khỏe](../research-suc-khoe/research-suc-khoe.md)]
+- Hỏi hoặc ghi món đã ăn, ghi buổi tập, mục tiêu tuần và tổng kết tuần cho ăn uống, tập luyện. Hannah chỉ vào Sức khỏe để theo dõi cân nặng, số đo và tìm kcal của món ăn.
+- Cộng calo ăn vào mỗi ngày, chấm điểm món ăn, đếm chuỗi ngày liên tục.
 - Tự lấy số bước chân từ Apple Health. [ASSUMPTION: web app không đọc được, Winston kiểm tra lại]
 - Kết nối ngân hàng, tư vấn y tế. [ASSUMPTION]
 
@@ -137,10 +137,8 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Mức mong muốn | Cân nặng hoặc số đo Hannah muốn đạt | Đang theo, đã đạt |
 | Bộ môn | Môn thể thao Hannah đang tham gia: Gym, Yoga, Chạy bộ, Khác | |
 | Bài viết | Tiêu đề, tóm tắt, nguồn và đường dẫn, gắn với một mục (ăn uống, tập luyện, cân nặng), có thể gắn thêm mục tiêu hoặc bộ môn | |
-| Bữa ăn | Sáng, trưa hoặc tối của một ngày, có thể có các món đã ăn, đánh dấu có rau, có đạm, có đồ ngọt hoặc chiên | |
-| Buổi tập | Một lần tập đã làm trong ngày, gồm loại và số phút | |
-| Mục tiêu tuần | Số buổi tập và số ngày có ăn rau muốn đạt mỗi tuần | Đang theo, đủ |
-| Món tra cứu | Một dòng trong bảng có sẵn của app: tên, khẩu phần, calo, lượng đạm nếu có, nguồn | |
+| Calo cần ăn | Số kcal ước tính cho một ngày, tính từ cân nặng, chiều cao, năm sinh, giới tính, số buổi tập và mục tiêu, hoặc do Hannah tự nhập | Chưa tính, đã tính |
+| Món tra cứu | Tên, khẩu phần, kcal, lượng đạm nếu có, nguồn. Có sẵn trong app hoặc do Hannah tự thêm | |
 
 **Điểm chạm bên ngoài:** Lịch của iPhone. dailynote tạo lịch nhắc lặp lại, Hannah thêm vào Lịch một lần. Lịch nhắc không chứa số cân, số đo hay số tiền.
 
@@ -165,9 +163,9 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-7 | **Lịch nhắc** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-8 | **Xuất và nạp dữ liệu** | E01, E02, E03 | OKR-1 |
 | CAP-9 | **Màn hình Tổng quan** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
-| CAP-10 | **Ghi bữa ăn và buổi tập một chạm** | E03 | OKR-4 |
-| CAP-11 | **Mục tiêu tuần và tổng kết tuần** | E03 | OKR-4 |
-| CAP-12 | **Góc đọc: calo, đạm và bài viết phù hợp** | E03 | OKR-4 |
+| CAP-10 | **Calo cần ăn mỗi ngày** | E03 | OKR-4 |
+| CAP-11 | **Tìm kcal của món ăn** | E03 | OKR-4 |
+| CAP-12 | **Góc đọc: bài viết phù hợp** | E03 | OKR-4 |
 | CAP-13 | **Màn hình Cài đặt** | E01, E02, E03 | OKR-1, OKR-3, OKR-4 |
 | CAP-14 | **Bộ môn thể thao** | E03 | OKR-4 |
 | CAP-15 | **Mục tiêu kế hoạch và ngày muốn đạt** | E01 | OKR-1 |
@@ -212,8 +210,8 @@ Saved for this epic:
 - Trang Thông báo gồm [ASSUMPTION]:
   - **Kế hoạch:** việc của hôm nay, mục tiêu còn 30 ngày trở xuống.
   - **Chi tiêu:** budget gần chạm hoặc vượt, budget để dành đã đủ tiền.
-  - **Sức khỏe:** đến hẹn cân và đo mỗi tuần, số buổi tập còn thiếu trong tuần, bữa ăn chưa ghi hôm nay.
-- [ASSUMPTION: bấm vào một thông báo thì tới đúng chỗ đó và thông báo thành đã đọc. "Đọc hết" đánh dấu tất cả. Thông báo tự mất khi việc đó không còn đúng, ví dụ đã ghi bữa ăn. Tình trạng đổi, ví dụ từ gần chạm sang vượt, thì tính là thông báo mới]
+  - **Sức khỏe:** đến hẹn cân và đo mỗi tuần.
+- [ASSUMPTION: bấm vào một thông báo thì tới đúng chỗ đó và thông báo thành đã đọc. "Đọc hết" đánh dấu tất cả. Thông báo tự mất khi việc đó không còn đúng, ví dụ đã ghi cân nặng tuần này. Tình trạng đổi, ví dụ từ gần chạm sang vượt, thì tính là thông báo mới]
 - [ASSUMPTION: thông báo chỉ hiện trong app, không đẩy ra màn hình khóa. Nhắc nhở ngoài màn hình khóa vẫn qua Lịch của iPhone]
 - Kiểm tra được: chi đến 80% budget thì chuông tăng thêm một số, bấm vào thông báo đó thì mở phần Chi tiêu và chuông giảm một số.
 
@@ -275,24 +273,30 @@ Saved for this epic:
 - Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, phần sức khỏe của CAP-9 và CAP-13, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
-- Kiểm tra được: từ màn hình Sức khỏe, ghi một buổi tập có sẵn hoặc một bữa ăn có rau chỉ mất một lần chạm, và chạm lại thì bỏ.
+- Kiểm tra được: gõ "pho" thì ra Phở bò kèm số kcal. Gõ món chưa có thì nhập được số kcal để thêm món, và lần sau tìm ra món đó.
+- Kiểm tra được: nữ sinh năm 2000, cao 160 cm, nặng 56,4 kg, tập 1 đến 3 buổi mỗi tuần, muốn giảm còn 54 kg thì app ghi hôm nay cần ăn đủ khoảng 1.500 kcal.
 - Kiểm tra được: chọn Yoga và giảm cân, thì Góc đọc hiện bài về yoga và giảm cân trước, không hiện bài chạy bộ trong phần Cho bạn.
 - Tác động OKR-4. Cần cách lưu dữ liệu từ E01.
 
 Saved for this epic:
 
 - Nguyên tắc: dễ nhập nhất cho người dùng, bớt các bước rắc rối.
-- Sức khỏe có ba mục: Hôm nay, Cân nặng, Góc đọc. [ASSUMPTION: mở vào Hôm nay]
-- Bữa ăn: mỗi bữa có ba nút Rau, Đạm, Ngọt hoặc chiên. Chạm là lưu, không có nút Lưu.
+- Sức khỏe có ba mục: Chung, Cân nặng, Góc đọc. Mở vào Chung.
+- Mục Chung gồm, từ trên xuống: cân nặng hiện tại và cân nặng cần đạt kèm thanh tiến độ, số đo kèm mức thay đổi, số calo cần ăn hôm nay, phần tra cứu calo.
+- Không có câu hỏi hay thông báo "Bạn đã ăn gì hôm nay?" ở bất cứ đâu, kể cả Tổng quan.
+- Ghi cân nặng và số đo trên cùng một màn hình. [ASSUMPTION: chỉ ghi số đo mà không cân cũng lưu được]
+- Calo cần ăn hôm nay [ASSUMPTION]:
+  - Tính theo công thức [Mifflin-St Jeor](https://www.ncbi.nlm.nih.gov/books/NBK278991/table/diet-treatment-obes.table12est/), nhân với mức vận động theo [bảng hệ số](https://mhcc.pressbooks.pub/hpe295ed2/?p=447): không tập 1,2, tập 1 đến 3 buổi 1,375, 4 đến 5 buổi 1,55, 6 đến 7 buổi 1,725.
+  - Muốn giảm cân thì bớt 250 kcal, người có BMI từ 25 thì bớt 500 kcal ([hướng dẫn giảm cân](https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/table/T4)). Muốn tăng cân thì thêm 300 kcal. Giữ cân hoặc đã đạt mức thì giữ nguyên.
+  - Không bao giờ đặt dưới 1.200 kcal cho nữ và 1.500 kcal cho nam. Cân nặng hiện tại hoặc mức muốn đạt có BMI dưới 18,5 thì app để mức giữ cân.
+  - Chỉ tính cho người từ 19 tuổi. App ghi rõ đây là số ước tính, và người mang thai, cho con bú hoặc có bệnh nên hỏi bác sĩ.
+  - Chiều cao, năm sinh, giới tính, số buổi tập chỉ nhập một lần, và tự nhập số calo cũng được.
+  - Chia gợi ý cho sáng, trưa, tối khoảng 25%, 40%, 35%.
 - Bộ môn: chọn cùng màn hình với mục tiêu ở lần đầu. [ASSUMPTION: chọn được nhiều môn, bỏ qua được, chọn Khác thì ghi được tên môn, đổi lại trong "Đổi mục tiêu" hoặc Cài đặt]
-- [ASSUMPTION: bộ môn đã chọn hiện đầu tiên trong các nút ghi buổi tập một chạm]
-- Bài viết theo mục: phần ăn ở Hôm nay gợi ý bài ăn uống, phần tập gợi ý bài về bộ môn, mục Cân nặng gợi ý bài theo mục tiêu giảm, giữ hoặc tăng cân. [ASSUMPTION: mỗi chỗ một bài]
+- Bài viết theo mục: mục Cân nặng gợi ý bài theo mục tiêu giảm, giữ hoặc tăng cân. Các bài khác nằm trong Góc đọc. [ASSUMPTION: mỗi chỗ một bài]
 - [ASSUMPTION: Góc đọc có bốn nhóm bài: Cho bạn, Ăn uống, Tập luyện, Cân nặng. Mỗi bài ghi lý do hiện ra, ví dụ "Vì bạn tập Yoga"]
-- Buổi tập: các buổi hay tập hiện sẵn kèm số phút, chạm là lưu. Loại khác thì chọn loại rồi chạm số phút.
-- Mục tiêu tuần: làm ngày nào cũng được, lỡ một ngày vẫn bù được trong tuần. [ASSUMPTION: mức ban đầu là 3 buổi tập và 5 ngày có ăn rau, sửa được]
-- Tổng kết tuần tự có, không cần nhập gì. Cuối tổng kết có ba gợi ý nhỏ, chạm một gợi ý thì ghi vào Kế hoạch tuần sau. [ASSUMPTION]
-- Ghi buổi tập và bữa ăn là ghi việc đã làm. Kế hoạch vẫn không có xong hay chưa xong.
-- Góc đọc, phần món ăn: tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
+- Tìm kcal: có ở mục Chung và trong Góc đọc, mở được từ Tổng quan. Tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
+- [ASSUMPTION: món chưa có thì Hannah tự thêm kèm số kcal, và xóa được món mình thêm. Khi làm thật cần mở rộng bảng, vì bản mẫu mới có 25 món]
 - Số calo và đạm là số ước tính. Các món Việt chưa có số đạm vì chưa tìm được nguồn. Trước khi làm thật, đối chiếu với Bảng thành phần thực phẩm Việt Nam.
 - Góc đọc, phần bài viết: tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
@@ -304,8 +308,6 @@ Saved for this epic:
 - [ASSUMPTION: cân nặng và từng số đo có mức mong muốn riêng, đạt cái nào thì đặt tiếp cái đó]
 - Tổng quan cho biết cân nặng đang tăng, đang giữ hay đang giảm, tính từ các lần cân đã ghi. Mới cân một lần thì ghi "Chưa rõ" và nhắc cân thêm một lần nữa.
 - [ASSUMPTION: so lần cân mới nhất với lần cân gần mốc 4 tuần trước nhất, chưa đủ 4 tuần thì so với lần đầu. Lệch dưới 0,5 kg là đang giữ]
-- Màn hình nhập món ăn mở từ Tổng quan và từ Sức khỏe: chọn bữa, gõ tên món rồi bấm Thêm, hoặc chạm một món có sẵn. Món không có trong bảng vẫn ghi được. Chạm vào món đã ghi thì bỏ.
-- [ASSUMPTION: màn hình mở sẵn ở bữa gần giờ hiện tại, có thêm ba nút Rau, Đạm, Ngọt hoặc chiên cho bữa đó. Số calo chỉ hiện cạnh món để tham khảo, app không cộng lại]
 - Thẻ cân nặng ở Tổng quan ghi số kg đã giảm hoặc tăng so với lúc bắt đầu, ví dụ "Bạn đã giảm 2 kg", kèm nút ghi cân nặng. Chưa chọn mục tiêu thì thẻ hỏi muốn giảm, giữ hay tăng cân.
 - Các số đo không bắt buộc ghi. Bỏ trống số nào cũng lưu được.
 - [ASSUMPTION: mục "Đổi mục tiêu" cũng là chỗ sửa mức mong muốn. Đổi sang mục tiêu khác thì mức bắt đầu tính lại từ cân nặng hiện tại, các số đã ghi vẫn giữ nguyên]
