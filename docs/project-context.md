@@ -1,6 +1,6 @@
 # Bối cảnh dự án dailynote
 
-Bản tóm tắt để agent hiểu app trước khi làm. File này chỉ giữ những điều ít thay đổi. Chi tiết màn hình, quy tắc tính và tiêu chí kiểm tra nằm trong PRD (cách mở: xem `AGENTS.md`). Tóm tắt từ PRD 1.19.0, ngày 2026-12-30.
+Bản tóm tắt để agent hiểu app trước khi làm. File này chỉ giữ những điều ít thay đổi. Chi tiết màn hình, quy tắc tính và tiêu chí kiểm tra nằm trong PRD (cách mở: xem `AGENTS.md`). Tóm tắt từ PRD 1.20.0, ngày 2026-12-30.
 
 ## App này để làm gì
 
@@ -21,6 +21,8 @@ Gom kế hoạch mỗi ngày, chi tiêu, và cân nặng cùng số đo vào m�
 | Budget | Mức chi tối đa trong một tháng, chung hoặc theo tag chi tiêu | Khác với budget riêng |
 | Budget riêng | Tiền cho một việc cụ thể, như du lịch, không tính theo tháng | Có hai loại: có sẵn tiền, và để dành dần. Tên budget riêng cũng là một tag chi tiêu |
 | Mức mong muốn | Cân nặng hoặc số đo muốn đạt | Chỉ nằm trong Sức khỏe |
+| Calo cần ăn hôm nay | Số ước tính app gợi ý cho một ngày | Không phải tổng calo đã ăn, app không cộng calo |
+| Tra kcal | Tìm số kcal của một món trong bảng có sẵn trong app | Chỉ để xem, không phải ghi món đã ăn |
 
 ## Quy tắc xuyên suốt
 
@@ -28,12 +30,13 @@ Gom kế hoạch mỗi ngày, chi tiêu, và cân nặng cùng số đo vào m�
 - Tổng tài sản luôn bằng tổng các tài khoản. Tiền thu không nằm trong tổng đã chi.
 - Số trên Tổng quan phải khớp với số trong từng phần.
 - Thông báo chỉ hiện trong app. Nhắc nhở ngoài màn hình khóa đi qua Lịch iPhone, vì gửi thông báo khi app đã đóng cần có server.
+- Sức khỏe không hỏi, không ghi và không nhắc về món đã ăn hay buổi tập, và không có mục tiêu tuần hay tổng kết tuần.
 
 ## Thứ tự làm
 
 1. **E01 Kế hoạch:** gồm cả cách lưu dữ liệu, tag, khung Tổng quan, Cài đặt, xuất và nạp file. Hai phần sau dùng lại những thứ này.
 2. **E02 Chi tiêu**
-3. **E03 Sức khỏe:** phạm vi đang được sửa, đọc PRD mới nhất trước khi làm.
+3. **E03 Sức khỏe:** theo dõi cân nặng và số đo, số calo cần ăn mỗi ngày, tra kcal món ăn, và Góc đọc.
 
 ## Cần chốt trước khi bắt đầu E01
 
