@@ -1,14 +1,14 @@
 ---
-title: "dailynote"
+title: "lumi"
 template: prd
-version: 1.23.0
+version: 1.23.1
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
 sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
 ---
 
-# dailynote
+# lumi
 
 Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, dùng làm mặc định cho đến khi Hannah sửa.
 
@@ -28,7 +28,7 @@ Chỗ nào ghi `[ASSUMPTION: ...]` là đề xuất của John, dùng làm mặc
 
 Người đọc bản này là Hannah và các agent sẽ thiết kế và viết code.
 
-Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa được ghi ở đâu. dailynote gom cả ba vào một chỗ, giúp Hannah lưu lại kế hoạch mỗi ngày, chăm lo sức khỏe và giữ chi tiêu trong budget.
+Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa được ghi ở đâu. lumi gom cả ba vào một chỗ, giúp Hannah lưu lại kế hoạch mỗi ngày, chăm lo sức khỏe và giữ chi tiêu trong budget.
 
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
@@ -112,10 +112,10 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 ## Invariants
 
-- **INV-1 — Dữ liệu ở trên máy:** The dailynote app shall not send Hannah's data to any server.
-- **INV-2 — Dùng được khi mất mạng:** IF the iPhone has no network connection, THEN the dailynote app shall open, show existing records and save new records. [ASSUMPTION]
-- **INV-3 — Cập nhật không mất dữ liệu:** IF a new app version changes the data format, THEN the dailynote app shall keep every existing record. [ASSUMPTION]
-- **INV-4 — File xuất đầy đủ:** The dailynote app shall include every stored record in the export file. [ASSUMPTION]
+- **INV-1 — Dữ liệu ở trên máy:** The lumi app shall not send Hannah's data to any server.
+- **INV-2 — Dùng được khi mất mạng:** IF the iPhone has no network connection, THEN the lumi app shall open, show existing records and save new records. [ASSUMPTION]
+- **INV-3 — Cập nhật không mất dữ liệu:** IF a new app version changes the data format, THEN the lumi app shall keep every existing record. [ASSUMPTION]
+- **INV-4 — File xuất đầy đủ:** The lumi app shall include every stored record in the export file. [ASSUMPTION]
 
 Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được tạo khi Hannah bấm xuất, và Hannah tự chọn nơi giữ file.
 
@@ -142,7 +142,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | Calo cần ăn | Số kcal ước tính cho một ngày, tính từ cân nặng, chiều cao, năm sinh, giới tính, số buổi tập và mục tiêu, hoặc do Hannah tự nhập | Chưa tính, đã tính |
 | Món tra cứu | Tên, khẩu phần, kcal, lượng đạm nếu có, nguồn. Có sẵn trong app hoặc do Hannah tự thêm | |
 
-**Điểm chạm bên ngoài:** Lịch của iPhone. dailynote tạo lịch nhắc lặp lại, Hannah thêm vào Lịch một lần. Lịch nhắc không chứa số cân, số đo hay số tiền.
+**Điểm chạm bên ngoài:** Lịch của iPhone. lumi tạo lịch nhắc lặp lại, Hannah thêm vào Lịch một lần. Lịch nhắc không chứa số cân, số đo hay số tiền.
 
 ## Journeys
 
@@ -361,7 +361,7 @@ Gợi ý hiện trong app để số đo so sánh được giữa các tuần:
 | OQ-8 | **Thử trên iPhone thật:** thêm lịch nhắc vào Lịch từ web app, và dữ liệu có được giữ lâu dài không. Chưa kiểm chứng | Winston (kiến trúc) | Bắt đầu E01 |
 | OQ-4 | **Nơi đặt web app:** dùng dịch vụ miễn phí nào để mở app trên iPhone | Winston (kiến trúc) | Bắt đầu E01 |
 
-Thiết kế màn hình: [bản thiết kế dailynote](https://claude.ai/artifact/JxLSRXc3KHD3pBN2fBjdMD).
+Thiết kế màn hình: [bản thiết kế lumi](https://claude.ai/artifact/JxLSRXc3KHD3pBN2fBjdMD).
 
 Rủi ro:
 

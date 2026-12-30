@@ -1,5 +1,5 @@
 ---
 type: initiative
-title: "dailynote"
+title: "lumi"
 parent: none
 ---

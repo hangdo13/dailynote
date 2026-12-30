@@ -27,7 +27,7 @@ Các tính năng và thứ tự trên là đề xuất rút ra từ bằng chứ
 
 ## 1. Các app khác có gì?
 
-| App | Có gì | dailynote |
+| App | Có gì | lumi |
 |---|---|---|
 | Yazio [7] | Ghi bữa ăn, nhịn ăn theo giờ, công thức món, chuỗi ngày | Lấy phần ghi bữa ăn, làm đơn giản hơn |
 | MyFitnessPal, Lose It!, Lifesum [7] | Ghi bữa ăn bằng mã vạch hoặc ảnh, dựa vào kho dữ liệu món ăn | Không lấy |
