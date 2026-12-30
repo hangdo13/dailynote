@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.18.0
+version: 1.19.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -91,6 +91,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 - Nhắc cập nhật cân nặng và số đo mỗi tuần, nhắc cài budget mỗi tháng, đặt qua Lịch của iPhone. [ASSUMPTION: nhắc cài budget vào đầu tháng]
 - Nhắc ghi chi tiêu và kế hoạch mỗi tối, nhắc xuất file dự phòng mỗi tháng, cũng đặt qua Lịch của iPhone.
 - Báo trong app khi chi tiêu gần chạm hoặc vượt budget.
+- Nút chuông mở trang Thông báo, gom thông báo của Kế hoạch, Chi tiêu và Sức khỏe.
 - Xuất dữ liệu ra một file và nạp lại từ file đó.
 - Màn hình Cài đặt, mở từ thanh dưới cùng. [ASSUMPTION: gồm mục tiêu và bộ môn, tag, budget, nhắc nhở, xuất và nạp file]
 
@@ -207,6 +208,14 @@ Saved for this epic:
 - [ASSUMPTION: xóa tag thì các việc cũ vẫn còn, chỉ mất tag đó]
 - [ASSUMPTION: chỉ nhập giờ bắt đầu thì việc dài 1 tiếng]
 - [ASSUMPTION: hai việc trùng giờ nằm cạnh nhau trong khung giờ]
+- Nút chuông nằm cạnh nút dấu cộng ở Tổng quan, Kế hoạch, Chi tiêu và Sức khỏe, có số thông báo chưa đọc. Bấm vào thì mở trang Thông báo, xếp theo ba module và lọc được từng module.
+- Trang Thông báo gồm [ASSUMPTION]:
+  - **Kế hoạch:** việc của hôm nay, mục tiêu còn 30 ngày trở xuống.
+  - **Chi tiêu:** budget gần chạm hoặc vượt, budget để dành đã đủ tiền.
+  - **Sức khỏe:** đến hẹn cân và đo mỗi tuần, số buổi tập còn thiếu trong tuần, bữa ăn chưa ghi hôm nay.
+- [ASSUMPTION: bấm vào một thông báo thì tới đúng chỗ đó và thông báo thành đã đọc. "Đọc hết" đánh dấu tất cả. Thông báo tự mất khi việc đó không còn đúng, ví dụ đã ghi bữa ăn. Tình trạng đổi, ví dụ từ gần chạm sang vượt, thì tính là thông báo mới]
+- [ASSUMPTION: thông báo chỉ hiện trong app, không đẩy ra màn hình khóa. Nhắc nhở ngoài màn hình khóa vẫn qua Lịch của iPhone]
+- Kiểm tra được: chi đến 80% budget thì chuông tăng thêm một số, bấm vào thông báo đó thì mở phần Chi tiêu và chuông giảm một số.
 
 ### E02: Chi tiêu
 
@@ -226,9 +235,9 @@ Saved for this epic:
 Saved for this epic:
 
 - Mỗi tài khoản là một sổ có số tiền riêng. Ghi tiền thu thì cộng vào sổ đã chọn, ghi tiền chi thì trừ vào sổ đã chọn, với mọi khoản và mọi ngày. Các sổ khác không đổi. Tổng tài sản luôn bằng tổng các sổ.
-- Chạm vào một khoản trong "Thu chi gần đây" thì mở màn hình sửa, điền sẵn những gì đã ghi, có nút Lưu và Xóa. Bấm Xóa thì app hỏi lại trước khi xóa.
+- Chạm vào một khoản trong "Thu chi gần đây" thì mở màn hình sửa, điền sẵn những gì đã ghi, có nút Lưu và Xóa. Bấm Xóa thì app hỏi lại trước khi xóa, chỉ ghi tên khoản và số tiền.
 - [ASSUMPTION: xóa một khoản chi thì cộng trả lại sổ đó, xóa một khoản thu thì trừ lại. Sửa số tiền hoặc đổi sổ thì app tính lại theo số mới. Tiền thu đã thêm vào budget riêng thì budget đó cũng tính lại]
-- [ASSUMPTION: màn hình sửa và hộp hỏi xóa ghi trước sổ nào tăng hay giảm bao nhiêu và còn bao nhiêu. Khoản đã xóa không lấy lại được]
+- [ASSUMPTION: màn hình sửa ghi trước sổ nào tăng hay giảm bao nhiêu và còn bao nhiêu. Khoản đã xóa không lấy lại được]
 - [ASSUMPTION: sổ của khoản đó đã bị xóa thì sửa hoặc xóa khoản không đổi sổ nào khác, trừ khi Hannah chọn sổ mới]
 - [ASSUMPTION: không đổi được khoản chi thành khoản thu, muốn đổi thì xóa rồi ghi lại]
 - [ASSUMPTION: danh sách hiện 8 khoản mới nhất, nút "Xem tất cả" mở hết các khoản]
