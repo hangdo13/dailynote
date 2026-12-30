@@ -1,8 +1,8 @@
 <!-- Verified 2026-12-30 against 114a3c2. -->
 
-# dailynote
+# lumi
 
-Web app cá nhân cho một người dùng, mở từ màn hình chính iPhone, gồm ba phần: Kế hoạch, Chi tiêu, Sức khỏe. Repo hiện chỉ có bộ công cụ BMad, chưa có code app và chưa chọn công nghệ. Yêu cầu chi tiết nằm trong PRD, không nằm trong file này.
+lumi là web app cá nhân cho một người dùng, mở từ màn hình chính iPhone, gồm ba phần: Kế hoạch, Chi tiêu, Sức khỏe. Repo hiện chỉ có bộ công cụ BMad, chưa có code app và chưa chọn công nghệ. Yêu cầu chi tiết nằm trong PRD, không nằm trong file này.
 
 ## Quy tắc bắt buộc
 
@@ -29,6 +29,7 @@ Web app cá nhân cho một người dùng, mở từ màn hình chính iPhone, 
 
 ## Quy ước riêng
 
+- Tên app là "lumi". "dailynote" là tên cũ, chỉ còn dùng cho tên repo và đường dẫn, không đưa lên giao diện.
 - Chữ trên giao diện viết bằng tiếng Việt có dấu. Tên ba phần luôn đúng là "Kế hoạch", "Chi tiêu", "Sức khỏe".
 - Trả lời chủ repo bằng tiếng Việt, câu ngắn, ít thuật ngữ kỹ thuật.
 - Trong PRD, `[ASSUMPTION: ...]` là đề xuất chưa được xác nhận: trước khi làm một tính năng, liệt kê các đề xuất liên quan để chủ repo xác nhận một lần.

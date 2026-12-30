@@ -1,6 +1,6 @@
-# Bối cảnh dự án dailynote
+# Bối cảnh dự án lumi
 
-Bản tóm tắt để agent hiểu app trước khi làm. File này chỉ giữ những điều ít thay đổi. Chi tiết màn hình, quy tắc tính và tiêu chí kiểm tra nằm trong PRD (cách mở: xem `AGENTS.md`). Tóm tắt từ PRD 1.20.0, ngày 2026-12-30.
+Bản tóm tắt để agent hiểu app lumi trước khi làm. Repo vẫn tên là `dailynote`. File này chỉ giữ những điều ít thay đổi. Chi tiết màn hình, quy tắc tính và tiêu chí kiểm tra nằm trong PRD (cách mở: xem `AGENTS.md`). Tóm tắt từ PRD 1.20.0, ngày 2026-12-30.
 
 ## App này để làm gì
 
