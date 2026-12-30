@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.21.0
+version: 1.21.1
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -297,7 +297,15 @@ Saved for this epic:
 - Góc đọc là một danh sách bài báo duy nhất, không có nút lọc hay nhóm con. Bài hợp với mục tiêu và bộ môn hiện trước, rồi tới bài chung. [ASSUMPTION: bài của môn không chọn thì không hiện, và mỗi bài ghi lý do, ví dụ "Vì bạn tập Yoga"]
 - Tra cứu calo là một mục riêng, mở được từ Tổng quan. Tìm theo tên có dấu hoặc không dấu, lọc món giàu đạm và món Việt. Bảng nằm sẵn trong app nên dùng được khi mất mạng. Mỗi số ghi rõ khẩu phần và nguồn.
 - [ASSUMPTION: món chưa có thì Hannah tự thêm kèm số kcal, và xóa được món mình thêm. Khi làm thật cần mở rộng bảng, vì bản mẫu mới có 25 món]
-- Số calo và đạm là số ước tính. Các món Việt chưa có số đạm vì chưa tìm được nguồn. Trước khi làm thật, đối chiếu với Bảng thành phần thực phẩm Việt Nam.
+- Số calo và đạm là số ước tính. Các món Việt và khoai lang chưa có số đạm vì chưa tìm được nguồn. Cuối mục Tra cứu calo có đường dẫn tới từng trang nguồn:
+  - [Phở bò: VOV](https://vov.vn/doi-song/mot-bat-pho-bo-co-bao-nhieu-calo-an-the-nao-cho-lanh-manh-post1359828.vov)
+  - [Các món bún: Long Châu](https://nhathuoclongchau.com.vn/bai-viet/cac-loai-bun-bao-nhieu-calo-nhung-dieu-can-luu-y-khi-an-bun.html)
+  - [Cơm tấm: Long Châu](https://nhathuoclongchau.com.vn/bai-viet/com-tam-bao-nhieu-calo-giam-can-an-com-tam-duoc-khong-68068.html)
+  - [Bánh mì thịt: Long Châu](https://nhathuoclongchau.com.vn/bai-viet/1-o-banh-mi-thit-bao-nhieu-calo.html)
+  - [Cơm trắng: Long Châu](https://nhathuoclongchau.com.vn/bai-viet/mot-bat-com-bao-nhieu-calo-cach-an-com-khong-beo-69048.html)
+  - [Khoai lang: Bệnh viện Tâm Anh](https://tamanhhospital.vn/bang-calo-thuc-pham/)
+  - [Thực phẩm khác, tính trên 100 g: Bệnh viện Tâm Anh](https://tamanhhospital.vn/thuc-pham-giau-dam/)
+- Trước khi làm thật, đối chiếu và mở rộng bảng bằng trang tra cứu của Viện Dinh dưỡng Quốc gia: [món ăn](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an), [thực phẩm](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham). [ASSUMPTION: chưa đọc được số liệu ở hai trang này, và chưa rõ điều kiện dùng lại dữ liệu]
 - Mỗi bài trong Góc đọc có tóm tắt ngắn do app viết, kèm đường dẫn tới trang gốc, không chép nguyên bài. Mở bài cần có mạng. [ASSUMPTION: danh sách bài có sẵn trong app, đổi khi cập nhật app]
 - Lần đầu vào Sức khỏe, bước đầu tiên là chọn mục tiêu: giảm cân, giữ cân hoặc tăng cân. Các lần sau không hỏi lại.
 - Sau này muốn đổi thì vào mục "Đổi mục tiêu" trong Sức khỏe. [ASSUMPTION: Cài đặt cũng mở được mục này]
