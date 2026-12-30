@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.16.0
+version: 1.17.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -219,12 +219,18 @@ Saved for this epic:
 - Kiểm tra được: budget để dành Mua laptop cần 20.000.000 đ, đã để dành 8.000.000 đ, ghi tiền thu 2.000.000 đ vào budget này thì card hiện còn thiếu 10.000.000 đ.
 - Kiểm tra được: Tiền mặt có 3.500.000 đ, ghi tiền thu 1.000.000 đ thì thành 4.500.000 đ, ghi tiếp khoản chi 200.000 đ thì còn 4.300.000 đ. Hai tài khoản kia không đổi.
 - Kiểm tra được: ghi bù một khoản thu hoặc chi của ngày cũ thì số tiền của tài khoản vẫn tăng hoặc giảm đúng số đó.
+- Kiểm tra được: khoản Tiền điện 640.000 đ trả từ ngân hàng, sửa thành 600.000 đ thì ngân hàng tăng 40.000 đ. Xóa khoản đó thì ngân hàng tăng nốt 600.000 đ, và tổng đã chi giảm theo.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
 
 Saved for this epic:
 
 - Mỗi tài khoản là một sổ có số tiền riêng. Ghi tiền thu thì cộng vào sổ đã chọn, ghi tiền chi thì trừ vào sổ đã chọn, với mọi khoản và mọi ngày. Các sổ khác không đổi. Tổng tài sản luôn bằng tổng các sổ.
-- [ASSUMPTION: xóa một khoản chi thì cộng trả lại sổ đó, xóa một khoản thu thì trừ lại. Sửa số tiền hoặc đổi sổ thì app tính lại theo số mới]
+- Chạm vào một khoản trong "Thu chi gần đây" thì mở màn hình sửa, điền sẵn những gì đã ghi, có nút Lưu và Xóa. Bấm Xóa thì app hỏi lại trước khi xóa.
+- [ASSUMPTION: xóa một khoản chi thì cộng trả lại sổ đó, xóa một khoản thu thì trừ lại. Sửa số tiền hoặc đổi sổ thì app tính lại theo số mới. Tiền thu đã thêm vào budget riêng thì budget đó cũng tính lại]
+- [ASSUMPTION: màn hình sửa và hộp hỏi xóa ghi trước sổ nào tăng hay giảm bao nhiêu và còn bao nhiêu. Khoản đã xóa không lấy lại được]
+- [ASSUMPTION: sổ của khoản đó đã bị xóa thì sửa hoặc xóa khoản không đổi sổ nào khác, trừ khi Hannah chọn sổ mới]
+- [ASSUMPTION: không đổi được khoản chi thành khoản thu, muốn đổi thì xóa rồi ghi lại]
+- [ASSUMPTION: danh sách hiện 8 khoản mới nhất, nút "Xem tất cả" mở hết các khoản]
 - [ASSUMPTION: "Thu chi gần đây" ghi tên sổ của từng khoản, tiền thu có dấu cộng, tiền chi có dấu trừ]
 - Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
 - Biểu đồ chi tiêu ở Tổng quan là tổng đã chi cộng dồn trong tuần hoặc trong tháng. Nét liền chỉ cộng từ các khoản đã ghi, và luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ. Đường dừng ở hôm nay, app không tính số dự kiến.
