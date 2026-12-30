@@ -1,10 +1,10 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.15.0
+version: 1.16.0
 status: final
 created: "2026-12-23"
-updated: "2026-12-24"
+updated: "2026-12-30"
 sources: ["Trao đổi với Hannah trong chat, 2026-12-23"]
 ---
 
@@ -217,10 +217,15 @@ Saved for this epic:
 - Kiểm tra được: tạo budget riêng Du lịch 10.000.000 đ, ghi khoản chi 2.400.000 đ với tag Du lịch thì budget đó còn 7.600.000 đ.
 - Kiểm tra được: ghi tiền thu 1.000.000 đ vào Tiết kiệm và chọn budget Du lịch thì Tiết kiệm tăng 1.000.000 đ, budget Du lịch còn thêm 1.000.000 đ, tổng đã chi trong tháng không đổi.
 - Kiểm tra được: budget để dành Mua laptop cần 20.000.000 đ, đã để dành 8.000.000 đ, ghi tiền thu 2.000.000 đ vào budget này thì card hiện còn thiếu 10.000.000 đ.
+- Kiểm tra được: Tiền mặt có 3.500.000 đ, ghi tiền thu 1.000.000 đ thì thành 4.500.000 đ, ghi tiếp khoản chi 200.000 đ thì còn 4.300.000 đ. Hai tài khoản kia không đổi.
+- Kiểm tra được: ghi bù một khoản thu hoặc chi của ngày cũ thì số tiền của tài khoản vẫn tăng hoặc giảm đúng số đó.
 - Tác động OKR-1, OKR-3. Cần cách gắn tag và cách lưu dữ liệu từ E01.
 
 Saved for this epic:
 
+- Mỗi tài khoản là một sổ có số tiền riêng. Ghi tiền thu thì cộng vào sổ đã chọn, ghi tiền chi thì trừ vào sổ đã chọn, với mọi khoản và mọi ngày. Các sổ khác không đổi. Tổng tài sản luôn bằng tổng các sổ.
+- [ASSUMPTION: xóa một khoản chi thì cộng trả lại sổ đó, xóa một khoản thu thì trừ lại. Sửa số tiền hoặc đổi sổ thì app tính lại theo số mới]
+- [ASSUMPTION: "Thu chi gần đây" ghi tên sổ của từng khoản, tiền thu có dấu cộng, tiền chi có dấu trừ]
 - Tag chi tiêu tự tạo theo cùng quy tắc như tag kế hoạch, và cài được budget riêng.
 - Biểu đồ chi tiêu ở Tổng quan là tổng đã chi cộng dồn trong tuần hoặc trong tháng. Nét liền chỉ cộng từ các khoản đã ghi, và luôn bằng tổng trong phần Chi tiêu. Khoản chi chưa ghi thì không có trong biểu đồ. Đường dừng ở hôm nay, app không tính số dự kiến.
 - Biểu đồ có trục số, lưới mờ, nét thẳng mảnh và một chấm ở hôm nay, dùng màu của phần đó. Biểu đồ cân nặng dùng cùng kiểu, nét đứt là mức mong muốn.
@@ -232,12 +237,11 @@ Saved for this epic:
 - Donut chart chia tổng đã chi trong tháng theo tag, dùng đúng màu của tag. Ở giữa ghi tổng đã chi, bên cạnh ghi tên tag, số tiền và phần trăm. [ASSUMPTION: chạm một đoạn hoặc một tag thì ở giữa hiện số của tag đó, chạm lại thì về tổng. Phần budget còn lại ghi bằng chữ dưới biểu đồ]
 - Lần đầu vào Chi tiêu, app hiện màn hình nhập số tiền đang có trước: mỗi tài khoản gồm tên và số tiền, thêm được nhiều tài khoản. Bấm "Bắt đầu" thì vào phần Chi tiêu. [ASSUMPTION: có nút "Để sau" cho người chưa muốn nhập, khi đó card Tổng tài sản ghi "Chưa nhập"]
 - Card Tổng tài sản ghi tổng, danh sách tài khoản kèm số tiền, và nút thêm tài khoản. [ASSUMPTION: chạm vào một tài khoản để sửa tên, sửa số tiền hoặc xóa. Tên tài khoản không được trống hoặc trùng nhau]
-- [ASSUMPTION: khi ghi khoản chi, Hannah chọn trả từ tài khoản nào, mặc định là tài khoản dùng lần trước. Số tiền tự trừ vào tài khoản đó, trừ khoản có ngày chi trước ngày cập nhật vì số đã nhập tính rồi. Tài khoản không đủ tiền thì vẫn lưu và hiện số âm]
+- [ASSUMPTION: khi ghi khoản chi, Hannah chọn trả từ tài khoản nào, mặc định là tài khoản dùng lần trước. Tài khoản không đủ tiền thì vẫn lưu và hiện số âm]
 - Màn hình ghi có hai lựa chọn Tiền chi và Tiền thu. Tiền thu gồm: ngày thu, số tiền, thu từ đâu, thêm vào budget (không bắt buộc), cộng vào tài khoản nào. [ASSUMPTION: chỉ số tiền là bắt buộc, "Thu từ đâu" do Hannah tự gõ, và màn hình mở sẵn ở Tiền chi]
 - Chọn budget để dành dần thì tiền thu cộng vào số đã để dành. [ASSUMPTION: chọn budget có sẵn tiền thì số tiền dự định chi tăng đúng bằng tiền thu]
 - [ASSUMPTION: chọn budget thì "Cộng vào" chọn sẵn tài khoản của budget. Hannah đổi được sang tài khoản khác. Tiền thu không thêm vào budget tháng]
-- [ASSUMPTION: tiền thu có ngày trước ngày cập nhật của tài khoản thì không cộng, vì số đã nhập tính rồi]
-- [ASSUMPTION: tiền thu không nằm trong tổng đã chi, donut chart hay biểu đồ ở Tổng quan. Danh sách "Thu chi gần đây" hiện cả hai, tiền thu có dấu cộng]
+- [ASSUMPTION: tiền thu không nằm trong tổng đã chi, donut chart hay biểu đồ ở Tổng quan. Danh sách "Thu chi gần đây" hiện cả hai]
 - [ASSUMPTION: app chưa có phần chuyển tiền giữa các tài khoản, nên khi đó Hannah tự sửa số tiền của tài khoản]
 - Khi tạo budget riêng trong phần Chi tiêu, Hannah chọn một trong hai loại, và cả hai loại cùng tồn tại:
   - **Có sẵn tiền:** gồm tên, số tiền dự định chi và tài khoản lấy tiền. Card ghi đã chi bao nhiêu và còn được chi bao nhiêu.
