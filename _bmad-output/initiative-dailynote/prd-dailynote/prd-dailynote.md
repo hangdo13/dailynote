@@ -1,7 +1,7 @@
 ---
 title: "dailynote"
 template: prd
-version: 1.22.0
+version: 1.23.0
 status: final
 created: "2026-12-23"
 updated: "2026-12-30"
@@ -33,7 +33,7 @@ Hiện việc cần làm, cân nặng, số đo và chi tiêu của Hannah chưa
 - **Người dùng:** chỉ một mình Hannah, trên iPhone.
 - **Nền tảng:** web app thêm vào màn hình chính của iPhone, miễn phí. Hannah chọn cách này thay cho app iPhone trả phí Apple 99 USD mỗi năm.
 - **Ba phần của app:** Kế hoạch, Chi tiêu, Sức khỏe. Hannah đã chọn ba tên này, và app hiển thị đúng ba tên này.
-- **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app]
+- **Tổng quan:** một màn hình tóm tắt thông tin chính của cả ba phần. [ASSUMPTION: đây là màn hình hiện ra khi mở app, trừ lần đầu tiên]
 - **Phong cách:** tối giản, nam nữ đều dùng được. Nền trắng, xám, đen, màu chỉ dùng cho tag, thanh tiến độ, cảnh báo và thẻ chính của mỗi phần. Phần đầu Tổng quan có nền xanh trời và xanh lá hòa vào nhau, tan dần thành trắng, không có vân hay hình vẽ. Màu nhất quán trong cả app: thanh tiến độ, tag và thẻ ở Tổng quan dùng đúng màu của phần bên trong. [ASSUMPTION: Kế hoạch xanh trời, mục tiêu hồng đỏ nhạt, Chi tiêu cam mơ rất nhạt sang kem, Sức khỏe xanh trời sang bạc hà, bữa ăn xanh lá nhạt, cam đào cho cảnh báo và tag thứ tư]
 - **Lịch:** nền trắng ở cả hai kiểu xem Ngày và Tháng.
 - **Thanh dưới cùng:** Kế hoạch, Chi tiêu, Tổng quan, Sức khỏe, Cài đặt. Tổng quan ở giữa, biểu tượng nằm trên nền đen tròn. Nút dấu cộng nằm ở góc phải trên cùng của Tổng quan và ba phần. [ASSUMPTION: vị trí mới của nút dấu cộng]
@@ -58,6 +58,7 @@ Số đối trọng: số ngày ghi đều (OKR-1) có thể cao dù chỉ ghi c
 
 **Làm bây giờ**
 
+- Mở app lần đầu: nhập tên, xem giới thiệu ngắn ba phần, rồi chọn "Nhập thông tin ngay" hoặc "Bỏ qua". Nhập ngay thì app hỏi lần lượt Kế hoạch, Chi tiêu, Sức khỏe. Bỏ qua thì vào Tổng quan trống.
 - Màn hình Tổng quan gồm các card riêng:
   - **Việc hôm nay:** các việc trong ngày. Bấm vào thì mở lịch.
   - **Mục tiêu:** các mục tiêu, ngày muốn đạt và số ngày còn lại.
@@ -170,6 +171,7 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 | CAP-13 | **Màn hình Cài đặt** | E01 | OKR-1 |
 | CAP-14 | **Bộ môn thể thao** | E03 | OKR-4 |
 | CAP-15 | **Mục tiêu kế hoạch và ngày muốn đạt** | E01 | OKR-1 |
+| CAP-16 | **Mở app lần đầu** | E01, E02, E03 | OKR-1 |
 
 ## Epic map
 
@@ -177,16 +179,23 @@ Dữ liệu chỉ rời khỏi app qua file xuất. File này chỉ được t�
 
 ### E01: Kế hoạch
 
-- Sở hữu CAP-1, CAP-2, CAP-15, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
+- Sở hữu CAP-1, CAP-2, CAP-15, khung và bước Kế hoạch của CAP-16, tag kế hoạch của CAP-3, CAP-8, khung màn hình và phần kế hoạch của CAP-9, CAP-13, và lịch nhắc mỗi tối, nhắc xuất file của CAP-7.
 - Hannah mở app từ màn hình chính, thấy ngay kế hoạch hôm nay ở Tổng quan, mở lịch khi cần, rồi ghi thêm việc.
 - Kiểm tra được: ghi một việc, đóng app, mở lại thì việc đó vẫn còn ở đúng ngày.
 - Kiểm tra được: tạo mục tiêu "Đạt 7.0 IELTS" với một ngày sau hôm nay thì Tổng quan hiện tên, ngày và đúng số ngày còn lại.
+- Kiểm tra được: mở app lần đầu, nhập tên rồi bấm "Bỏ qua" thì vào Tổng quan trống có lời chào kèm tên đó. Đóng app và mở lại thì vào thẳng Tổng quan.
 - Tác động OKR-1. Không cần epic nào khác.
 
 Saved for this epic:
 
 - [ASSUMPTION: thẻ việc hôm nay hiện tối đa bốn việc kèm giờ và màu tag, bấm vào mở kiểu xem Ngày của hôm nay. Nút thêm ở Tổng quan cho chọn ghi việc, mục tiêu, khoản chi hoặc cân nặng]
 - [ASSUMPTION: Kế hoạch mở vào kiểu xem Ngày]
+- Mở app lần đầu đi theo thứ tự: nhập tên, giới thiệu ba phần, màn hình "Bắt đầu thôi". [ASSUMPTION: tên là bắt buộc, để trống thì app báo "Bạn chưa nhập tên." ngay dưới ô]
+- Bước Kế hoạch hỏi một mục tiêu kèm ngày muốn đạt và một việc hôm nay. Bỏ trống phần nào cũng được. [ASSUMPTION: có tên mục tiêu thì cần cả ngày. Việc này mang tag Cá nhân]
+- Bước Chi tiêu hỏi số tiền đang có theo từng tài khoản. Bước Sức khỏe hỏi mục tiêu, bộ môn, cân nặng, số đo và mức mong muốn. Hai bước này dùng lại màn hình nhập lần đầu của từng phần.
+- [ASSUMPTION: mỗi bước có nút "Để sau" để sang bước tiếp theo. Xong bước cuối thì vào Tổng quan. Thanh dưới cùng ẩn cho đến khi vào Tổng quan]
+- [ASSUMPTION: bấm "Bỏ qua" thì lần đầu vào Chi tiêu hoặc Sức khỏe, app vẫn hỏi như bình thường]
+- Tổng quan khi chưa có thông tin: mỗi card ghi một câu ngắn và có chỗ bấm để nhập, không hiện biểu đồ trống hay số mẫu.
 - Nút dấu cộng trong Kế hoạch cho chọn Việc hoặc Mục tiêu.
 - [ASSUMPTION: mục tiêu cần cả tên và ngày muốn đạt, và ngày phải sau hôm nay. Thiếu phần nào thì app báo ngay dưới ô đó]
 - Bấm vào ô "Ngày muốn đạt" thì mở lịch của app để chọn ngày. [ASSUMPTION: chạm tên tháng để nhảy nhanh tới tháng và năm khác, có bốn nút chọn nhanh 1 tháng, 3 tháng, 6 tháng, 1 năm. Ngày đã qua và hôm nay không chọn được. Dưới lịch ghi ngày đang chọn và số ngày còn lại]
@@ -218,7 +227,7 @@ Saved for this epic:
 
 ### E02: Chi tiêu
 
-- Sở hữu CAP-4, CAP-5, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, và lịch nhắc cài budget của CAP-7.
+- Sở hữu CAP-4, CAP-5, bước Chi tiêu của CAP-16, tag chi tiêu của CAP-3, phần chi tiêu của CAP-9, và lịch nhắc cài budget của CAP-7.
 - Hannah ghi khoản chi, chọn budget chung hoặc budget theo tag, và biết còn bao nhiêu trong từng budget.
 - Kiểm tra được: ghi một khoản chi làm vượt budget chung hoặc budget của tag đó thì app báo ngay.
 - Kiểm tra được: tổng tài sản là 48.500.000 đ, ghi khoản chi 500.000 đ hôm nay trả từ Tiền mặt thì Tiền mặt giảm 500.000 đ và tổng hiện 48.000.000 đ.
@@ -272,7 +281,7 @@ Saved for this epic:
 
 ### E03: Sức khỏe
 
-- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, phần sức khỏe của CAP-9, và lịch nhắc hằng tuần của CAP-7.
+- Sở hữu CAP-6, CAP-10, CAP-11, CAP-12, CAP-14, bước Sức khỏe của CAP-16, phần sức khỏe của CAP-9, và lịch nhắc hằng tuần của CAP-7.
 - Hannah ghi cân nặng và số đo mỗi tuần, xem thay đổi theo thời gian.
 - Kiểm tra được: với mục tiêu giảm cân hoặc tăng cân, khi cân nặng ghi vào đạt mức mong muốn, app hiện chỗ nhập mức mong muốn tiếp theo.
 - Kiểm tra được: gõ "pho" thì ra Phở bò kèm số kcal. Gõ món chưa có thì nhập được số kcal để thêm món, và lần sau tìm ra món đó.
